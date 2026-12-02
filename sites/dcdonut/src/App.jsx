@@ -5,6 +5,7 @@ import { ArrowLink, Display, Donut, Edge, RouteHero, Seal, Sparkle } from './ui.
 import { BoxBuilder, CartExtras, CartItems, CartPage, ProductPage, Shop } from './StorePages.jsx'
 import { Contact, Delivery, Legal, Locations, Story } from './InfoPages.jsx'
 import { useLandingMotion } from './motion.js'
+import { loadTheme, saveTheme, themes } from './themes.js'
 import './routes.css'
 
 const ticker = ['belgian dark cocoa', 'baked at 5am', 'dunked twice', 'no shortcuts', 'boxes of 6 & 12', 'delivered warm']
@@ -78,10 +79,23 @@ function Navigation({ count, onBox }) {
 }
 
 function Hero({ count, onBox }) {
+  const [theme, setTheme] = useState(loadTheme)
+
+  function nextTheme() {
+    const next = themes[(themes.indexOf(theme) + 1) % themes.length]
+    saveTheme(next)
+    setTheme(next)
+  }
+
   return (
     <header className="hero" id="top">
       <div className="hero-stage">
         <Navigation count={count} onBox={onBox} />
+        <button className="hero-theme" type="button" onClick={nextTheme} aria-label={`Change color theme from ${theme[1]}`}>
+          <span className="theme-swatch" aria-hidden="true" />
+          <span aria-live="polite">{theme[1]}</span>
+          <span aria-hidden="true">↻</span>
+        </button>
         <Display as="h1" className="hero-heading">DUNKED DAILY</Display>
         <div className="hero-ticker" aria-hidden="true">
           <div className="ticker-track">

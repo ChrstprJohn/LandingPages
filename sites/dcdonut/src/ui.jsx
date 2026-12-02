@@ -40,12 +40,22 @@ export function Display({ as: Tag = 'h2', children, className = '' }) {
   )
 }
 
+function ArrowIcon() {
+  return (
+    <span aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </svg>
+    </span>
+  )
+}
+
 export function ArrowLink({ href, children }) {
-  return <a className="arrow-link" href={href}>{children}<span aria-hidden="true">→</span></a>
+  return <a className="arrow-link" href={href}>{children}<ArrowIcon /></a>
 }
 
 export function ArrowButton({ children, ...props }) {
-  return <button type="button" className="arrow-link" {...props}>{children}<span aria-hidden="true">→</span></button>
+  return <button type="button" className="arrow-link" {...props}>{children}<ArrowIcon /></button>
 }
 
 export function RouteHero({ title, label, text, art = [], children, className = '' }) {
