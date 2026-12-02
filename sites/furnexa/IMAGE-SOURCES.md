@@ -1,6 +1,28 @@
 # Image sources
 
-The 102 photo files in this preview are restored from the original Furnexa reference. The image files are served locally from `public/media`. Reuse rights for this image set have not been verified.
+## Current storefront
+
+The images are served from `public/media`. The furniture, room scenes and decorative raster backgrounds were created for this storefront with OpenAI ImageGen. The 11 images with people are real stock photos under the [Pexels license](https://www.pexels.com/license/). The models illustrate the page content.
+
+The storefront uses responsive WebP variants with the original images as fallbacks. After updating an original, run `python scripts/optimize-images.py` from this project directory with Pillow installed to regenerate its delivery assets and manifest.
+
+| Local file | Stock photo |
+| --- | --- |
+| `about-process.jpg` | [Đậu Photograph on Pexels](https://www.pexels.com/photo/close-up-of-hands-in-woodworking-craftsmanship-30907888/) |
+| `alex.jpg` | [Thien Le Duy on Pexels](https://www.pexels.com/photo/casual-fashion-portrait-of-young-man-in-studio-34970890/) |
+| `daniel.jpg` | [Daniel Maurício Bertoli on Pexels](https://www.pexels.com/photo/casual-male-portrait-with-neutral-background-32758452/) |
+| `emily.jpg` | [Marlon Alves on Pexels](https://www.pexels.com/photo/young-woman-posing-on-grey-studio-background-16663567/) |
+| `ethan.jpg` | [Ankush Prajapati on Pexels](https://www.pexels.com/photo/portrait-of-man-in-shirt-20527073/) |
+| `jane.jpg` | [itay verchik on Pexels](https://www.pexels.com/photo/a-man-in-a-black-shirt-smiling-for-the-camera-17811113/) |
+| `lily.jpg` | [Pavel Danilyuk on Pexels](https://www.pexels.com/photo/a-woman-smiling-at-the-camera-8423887/) |
+| `mark.jpg` | [Mikhail Nilov on Pexels](https://www.pexels.com/photo/a-man-in-a-black-shirt-with-a-white-collar-8246017/) |
+| `maya.jpg` | [Саша Лазарев on Pexels](https://www.pexels.com/photo/content-woman-standing-on-gray-background-in-studio-4461037/) |
+| `social-3.jpg` | [August de Richelieu on Pexels](https://www.pexels.com/photo/man-in-white-button-up-shirt-sitting-on-white-armchair-7428309/) |
+| `sophia.jpg` | [Ron Lach on Pexels](https://www.pexels.com/photo/a-female-looking-at-camera-in-studio-shot-9769110/) |
+
+## Archived reference URLs
+
+These URLs document the storefront’s previous images. Reuse rights for that reference set have not been verified.
 
 | Local file | Source |
 | --- | --- |
