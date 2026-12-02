@@ -88,7 +88,7 @@ function Hero({ count, onBox }) {
             {[0, 1, 2].map(group => <div className="ticker-group" key={group}>{ticker.map(label => <span key={label}>{label}<b>✦</b></span>)}</div>)}
           </div>
         </div>
-        <div className="hero-art"><Donut className="hero-donut" kind="hero" alt="Chocolate glazed donut with sprinkles" eager /></div>
+        <div className="hero-art"><Donut className="hero-donut" kind="hero" alt="Vanilla cookie crunch donut with dark chocolate drizzle" eager /></div>
         <p className="hero-copy">Rich chocolate donuts,<br />baked fresh every morning.</p>
         <div className="hero-action"><ArrowLink href="/shop">shop the drop</ArrowLink></div>
         <div className="sprinkles" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>

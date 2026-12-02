@@ -8,16 +8,19 @@ const catalogRows = [
   ['cocoa', 'classic-double-dark', 'classic double dark', 'classic', 450, 'pink', 'best seller', 'Our original. Dunked twice in 70% Belgian dark, finished with cocoa curls.', 'A soft brioche ring, rested between two dark chocolate dunks for a glaze that snaps before it melts. Finished by hand with dark chocolate curls.', 'brioche dough, 70% dark chocolate, cocoa butter, cane sugar, vanilla'],
   ['hazel', 'hazelnut-crunch', 'hazelnut crunch', 'nutty', 490, 'orange', '', 'Milk chocolate glaze loaded with roasted hazelnuts and a caramel drizzle.', 'Pillowy dough, milk chocolate and an extra layer of crunch from the hazelnuts we roast each morning.', 'brioche dough, milk chocolate, roasted hazelnuts, caramel, sea salt'],
   ['berry', 'strawberry-dip', 'strawberry dip', 'fruity', 490, 'cream', 'fan fave', 'Dark chocolate base, dipped in strawberry glaze and freeze-dried berries.', 'A dark chocolate dunk and a dip of real strawberry glaze. Freeze-dried berries give it a sharp, bright finish.', 'brioche dough, dark chocolate, strawberry purée, freeze-dried strawberries'],
-  ['hero', 'sprinkle-party', 'sprinkle party', 'classic', 450, 'pink', '', 'Milk chocolate drip with pink and cream sprinkles. Pure joy in a ring.', 'Glossy milk chocolate drips down the sides of this ring, topped with our pink and cream sprinkles.', 'brioche dough, milk chocolate, sugar sprinkles, vanilla'],
+  ['hero', 'sprinkle-party', 'vanilla cookie crunch', 'classic', 450, 'pink', '', 'Vanilla-bean glaze, dark chocolate drizzle and golden cookie crumbs.', 'A soft brioche ring with a vanilla-bean glaze, dark chocolate ribbons and a crisp cookie topping.', 'brioche dough, white chocolate, vanilla bean, dark chocolate, cookie crumbs'],
   ['caramel', 'salted-caramel', 'salted caramel', 'classic', 490, 'orange', 'new', 'Milk chocolate glaze, golden caramel ribbons and flaky sea salt.', 'Our milk chocolate dunk, ribboned with slow-cooked caramel and finished with flaky sea salt.', 'brioche dough, milk chocolate, caramel, flaky sea salt, butter'],
   ['triple', 'triple-cocoa', 'triple cocoa', 'limited', 520, 'cream', 'limited', 'Dark glaze, chocolate shavings and cocoa nibs. For the serious cocoa crowd.', 'A cocoa dough, a very dark glaze, and a pile of chocolate shavings and crunchy cocoa nibs. Baked in limited weekend batches.', 'cocoa brioche dough, 80% dark chocolate, chocolate shavings, cocoa nibs'],
   ['cookie', 'cookies-and-cream', 'cookies & cream', 'classic', 490, 'cream', '', 'White chocolate glaze, dark cookie crumble and a chocolate drizzle.', 'Creamy white chocolate, crushed cocoa cookies and a zigzag of dark chocolate.', 'brioche dough, white chocolate, cocoa cookies, dark chocolate'],
   ['orange', 'dark-orange', 'dark orange', 'fruity', 490, 'pink', '', 'Dark chocolate with candied orange peel and fresh zest.', 'A dark chocolate glaze topped with candied orange peel and freshly grated zest.', 'brioche dough, dark chocolate, candied orange peel, orange zest'],
+  ['maple', 'maple-pecan', 'maple pecan', 'nutty', 520, 'orange', 'new', 'Maple glaze scattered with toasted pecans.', 'The buttery crunch of toasted pecans balances a smooth maple glaze on our soft brioche ring.', 'brioche dough, maple syrup, white chocolate, toasted pecans'],
+  ['mocha', 'espresso-mocha', 'espresso mocha', 'classic', 490, 'cream', 'new', 'Espresso glaze with dark chocolate flakes.', 'Coffee and chocolate come together in an espresso glaze with a crisp covering of dark chocolate flakes.', 'brioche dough, espresso, milk chocolate, dark chocolate flakes'],
+  ['matcha', 'matcha-crunch', 'matcha crunch', 'limited', 520, 'pink', 'new', 'Matcha glaze with toasted rice crisps and white chocolate drizzle.', 'Earthy matcha meets a fine white chocolate drizzle and the crunch of toasted rice.', 'brioche dough, matcha, white chocolate, toasted rice'],
 ]
 
 export const catalog = catalogRows.map(([id, slug, name, category, price, tone, badge, description, story, ingredients]) => ({
   id, slug, name, category, price, tone, badge, description, story, ingredients,
-  alt: `${name} chocolate donut`, allergens: id === 'hazel' ? 'wheat, milk, egg, soy, tree nuts' : 'wheat, milk, egg, soy',
+  alt: `${name} donut`, allergens: category === 'nutty' ? 'wheat, milk, egg, soy, tree nuts' : 'wheat, milk, egg, soy',
 }))
 
 export const extras = [

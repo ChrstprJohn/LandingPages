@@ -48,7 +48,7 @@ export function Shop({ add, recentlyAdded }) {
   }
 
   return <>
-    <RouteHero title="THE SHOP" label="baked this morning" text="Eight ways to get dunked. Pick a favourite, mix a box, or try them all." art={['triple', 'orange']} className="shop-hero" />
+    <RouteHero title="THE SHOP" label="baked this morning" text={`${catalog.length} flavours to choose from. Pick a favourite, mix a box, or try them all.`} art={['triple', 'orange']} className="shop-hero" />
     <RouteSection className="shop-grid-section">
       <div className="route-width">
         <search className="catalog-filters" aria-label="Filter donuts">{filters.map(name => <button type="button" key={name} className="filter-pill" aria-pressed={filter === name} onClick={() => chooseFilter(name)}>{name}</button>)}</search>

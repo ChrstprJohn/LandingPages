@@ -1,9 +1,12 @@
 import { boxes, catalog, extras } from './content.js'
 
 const storageKey = 'dunkly-box-v1'
+const originalFlavourCount = 8
 
 export function boxKey(box, selection) {
-  return `box/${box.id}/${catalog.map(item => selection[item.id] || 0).join('-')}`
+  const amounts = catalog.map(item => selection[item.id] || 0)
+  while (amounts.length > originalFlavourCount && amounts.at(-1) === 0) amounts.pop()
+  return `box/${box.id}/${amounts.join('-')}`
 }
 
 function getItem(id) {
@@ -12,9 +15,10 @@ function getItem(id) {
 
   const [type, name, mix, ...rest] = id.split('/')
   const box = boxes.find(item => item.id === name)
-  if (rest.length || type !== 'box' || !box || !/^\d{1,2}(?:-\d{1,2}){7}$/.test(mix)) return null
+  if (rest.length || type !== 'box' || !box || !/^\d{1,2}(?:-\d{1,2})+$/.test(mix)) return null
 
   const amounts = mix.split('-').map(Number)
+  if (amounts.length < originalFlavourCount || amounts.length > catalog.length) return null
   if (amounts.reduce((sum, amount) => sum + amount, 0) !== box.count) return null
 
   const mixDescription = catalog.flatMap((item, index) => amounts[index] ? [`${item.name} ×${amounts[index]}`] : []).join(', ')
