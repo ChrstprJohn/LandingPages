@@ -131,6 +131,7 @@ ul { padding: 0; list-style: none; }
   .hero-product[data-product='sofa'] {
     inset: auto 0 28px auto;
     width: min(51vw, 700px);
+    max-width: none;
   }
 }
 .hero-feature { position: relative; z-index: 2; display: grid; justify-items: start; gap: 20px; width: fit-content; }
