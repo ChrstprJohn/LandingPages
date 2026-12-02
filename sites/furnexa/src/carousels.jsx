@@ -1,25 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
 import { categories, reviews } from './content'
+import { isConstrainedConnection, loadMotion, useMotion } from './motion'
 import { ArrowControls, Cta, Photo } from './ui'
 
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 const wrap = (value, count) => ((value % count) + count) % count
 const heroSlides = [
-  ['armchair', 'Cream modern armchair'],
-  ['sofa', 'Luxe sofa'],
-  ['rocker', 'Minimalist armchair'],
-  ['ivory', 'Ivory curve chair'],
+  ['armchair', 'Studio Armchair in cream upholstery'],
+  ['sofa', 'Luxe Sofa in light upholstery'],
+  ['rocker', 'Minimalist lounge chair'],
+  ['ivory', 'Ivory Curve chair'],
 ]
 const announcements = [
-  'Complimentary worldwide shipping', 'Save 50% this week', 'The latest pieces are here',
-  'Browse special offers across the shop.', 'Available while stock lasts',
+  'Free worldwide shipping', 'This week’s savings reach 50%', 'See what’s new in the collection',
+  'Find offers on selected pieces.', 'Offers available while stocks last',
 ]
 
 function Announcements() {
   return <div className="announcements">
-    <div className="announcement-window" role="region" aria-label="Store announcements" tabIndex={0}>
+    <div className="announcement-window" role="region" aria-label="Shop announcements" tabIndex={0}>
       <div className="announcement-track">
         {[false, true].map((copy) => <ul key={String(copy)} aria-hidden={copy || undefined}>
           {announcements.map((text) => <li key={text}>{text}</li>)}
@@ -69,8 +68,7 @@ function useDeck(count, delay) {
   const advance = useCallback(() => move(1), [move])
   useCarouselTimer(root, advance, delay, focus)
 
-  useGSAP(() => {
-    if (window.matchMedia(reducedMotion).matches) return
+  useMotion((gsap) => {
     const cards = root.current.querySelectorAll('[data-slide]')
     const active = cards[position.current]
     const previous = cards[position.previous]
@@ -83,7 +81,7 @@ function useDeck(count, delay) {
       timeline.fromTo(active, { xPercent: 100 * position.direction }, { xPercent: 0, ...travel }, 0)
       timeline.set(previous, { clearProps: 'visibility,transform' }, travel.duration)
     }
-  }, { scope: root, dependencies: [position], revertOnUpdate: true })
+  }, { scope: root, dependencies: [position], enabled: position.previous !== null })
 
   function pointerDown(event) {
     if (event.button !== 0 || event.target.closest('a, button')) return
@@ -119,42 +117,50 @@ function useDeck(count, delay) {
 
 export function Hero() {
   const root = useRef(null)
-  const [slide, setSlide] = useState({ current: 0, previous: -1 })
+  const [slide, setSlide] = useState({ current: 0, previous: -1, next: -1 })
   const advance = useCallback(() => {
-    const hero = root.current
-    if (!hero) return
-    const rooms = hero.querySelectorAll('.hero-background')
-    const products = hero.querySelectorAll('.hero-product')
-
-    setSlide((position) => {
-      const next = wrap(position.current + 1, heroSlides.length)
-      const ready = [rooms[next], products[next]].every((image) => image.complete && image.naturalWidth)
-      return ready
-        ? { current: next, previous: position.current }
-        : position
-    })
+    if (isConstrainedConnection()) return
+    setSlide((position) => position.next === -1
+      ? { ...position, next: wrap(position.current + 1, heroSlides.length) }
+      : position)
   }, [])
   useCarouselTimer(root, advance, 6000)
+
+  useEffect(() => {
+    if (slide.next === -1) return
+    let active = true
+    const images = root.current.querySelectorAll('[data-next="true"]')
+    Promise.all(Array.from(images, (image) => image.decode())).then(
+      () => { if (active) setSlide({ current: slide.next, previous: slide.current, next: -1 }) },
+      () => { if (active) setSlide({ ...slide, next: -1 }) },
+    )
+    return () => { active = false }
+  }, [slide])
+
+  const visible = heroSlides.map(([key, alt], index) => ({ key, alt, index }))
+    .filter(({ index }) => index === slide.current || index === slide.previous || index === slide.next)
 
   return <section className="hero" ref={root}>
     <div className="hero-scene">
       <div className="hero-backdrop" aria-hidden="true">
-        {heroSlides.map(([key], index) => <Photo key={key} className="hero-background" file={`hero-${key}.jpg`} eager
-          data-current={index === slide.current} data-previous={index === slide.previous}
+        {visible.map(({ key, index }) => <Photo key={key} className="hero-background" file={`hero-${key}.jpg`} sizes="100vw" eager
+          data-current={index === slide.current} data-previous={index === slide.previous} data-next={index === slide.next}
           fetchPriority={index === 0 ? 'high' : 'low'} />)}
       </div>
       <div className="page-width hero-content">
         <div className="hero-showcase">
           <h1 className="hero-wordmark"><Photo file="dcrafts.svg" alt="DCRAFTS" eager /></h1>
           <div className="hero-products">
-            {heroSlides.map(([key, alt], index) => <Photo key={key} className="hero-product" file={`${key}.png`} alt={alt} eager
-              aria-hidden={index !== slide.current} data-current={index === slide.current}
-              fetchPriority={index === 0 ? 'auto' : 'low'} />)}
+            {visible.map(({ key, alt, index }) => <Photo key={key} className="hero-product" file={`${key}.png`} alt={alt} eager
+              sizes={`(max-width: 460px) 80vw, (max-width: 809px) 390px, ${key === 'sofa' ? 'min(51vw, 700px)' : '(max-width: 1200px) 47vw, 558px'}`}
+              data-product={key}
+              aria-hidden={index !== slide.current} data-current={index === slide.current} data-next={index === slide.next}
+              fetchPriority={index === 0 ? undefined : 'low'} />)}
           </div>
         </div>
         <div className="hero-feature">
-          <h2>Modern furniture</h2>
-          <Cta to="/shop">Shop</Cta>
+          <h2>Furniture for real life</h2>
+          <Cta to="/shop">Explore the shop</Cta>
         </div>
       </div>
     </div>
@@ -173,44 +179,55 @@ function wrapCategoryRail(rail) {
 export function CategoryRail() {
   const track = useRef(null)
   const animation = useRef(null)
+  const movement = useRef(0)
   const drag = useRef(null)
   const dragged = useRef(false)
   const [focus, setFocus] = useState(false)
-  const { contextSafe } = useGSAP({ scope: track })
-
-  const move = useCallback(contextSafe((direction) => {
+  const move = useCallback(async (direction) => {
     const rail = track.current
+    const request = ++movement.current
     const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft
     animation.current?.kill()
     wrapCategoryRail(rail)
     const next = rail.scrollLeft + step * direction
-    if (window.matchMedia(reducedMotion).matches) {
+    if (window.matchMedia(reducedMotion).matches || isConstrainedConnection()) {
       rail.scrollLeft = next
       return
     }
-    animation.current = gsap.to(rail, {
-      scrollLeft: next, duration: 0.8, ease: 'power3.out',
-      onComplete: () => { animation.current = null; wrapCategoryRail(rail) },
-      onInterrupt: () => { animation.current = null },
-    })
-  }), [contextSafe])
+    try {
+      const { gsap } = await loadMotion()
+      if (track.current !== rail || request !== movement.current) return
+      animation.current = gsap.to(rail, {
+        scrollLeft: next, duration: 0.8, ease: 'power3.out',
+        onComplete: () => { animation.current = null; wrapCategoryRail(rail) },
+        onInterrupt: () => { animation.current = null },
+      })
+    } catch {
+      if (track.current === rail && request === movement.current) rail.scrollLeft = next
+    }
+  }, [])
   const advance = useCallback(() => { if (!drag.current) move(1) }, [move])
   useCarouselTimer(track, advance, 3400, focus)
 
   useEffect(() => {
     const rail = track.current
     const reset = () => {
+      movement.current++
       animation.current?.kill()
       const gutter = parseFloat(getComputedStyle(rail).getPropertyValue('--gutter'))
       rail.scrollLeft = rail.children[categoryOrder.length].offsetLeft - gutter
     }
     reset()
     window.addEventListener('resize', reset)
-    return () => window.removeEventListener('resize', reset)
+    return () => {
+      animation.current?.kill()
+      window.removeEventListener('resize', reset)
+    }
   }, [])
 
   function startDrag(event) {
     dragged.current = false
+    movement.current++
     animation.current?.kill()
     if (event.pointerType !== 'mouse' || event.button !== 0) return
     drag.current = { x: event.clientX, left: track.current.scrollLeft }
@@ -226,7 +243,7 @@ export function CategoryRail() {
   }
 
   return <section className="categories" aria-labelledby="category-title">
-    <h2 className="section-title page-width text-center" id="category-title" data-reveal>Browse by room</h2>
+    <h2 className="section-title page-width text-center" id="category-title" data-reveal>Find furniture by room</h2>
     <div className="category-track" ref={track} data-reveal="rail" onScroll={(event) => { if (!animation.current) wrapCategoryRail(event.currentTarget) }} onPointerDown={startDrag} onPointerMove={moveDrag}
       onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }}
       onClickCapture={(event) => { if (dragged.current) event.preventDefault() }}
@@ -234,7 +251,7 @@ export function CategoryRail() {
       {[0, 1, 2].flatMap((copy) => categoryOrder.map(({ name, slug, image, price }, index) => <a
         key={`${copy}-${index}`} className="category-card" href={`/shop/${slug}`} tabIndex={copy === 1 && index < categories.length ? 0 : -1}
         aria-hidden={copy !== 1 || index === categories.length}>
-        <Photo file={`category-${image ?? slug}.png`} eager />
+        <Photo file={`category-${image ?? slug}.png`} sizes="244px" />
         <span className="category-caption"><span>{name}</span><span>{price}</span></span>
       </a>))}
     </div>
@@ -247,8 +264,8 @@ export function Testimonials() {
   return <section className="testimonials" aria-labelledby="review-title">
     <Photo className="testimonials-background" file="reviews.jpg" />
     <div className="page-width review-inner">
-      <h2 id="review-title" className="section-title text-center" data-reveal>Make It Feel Like Home</h2>
-      <div className="review-deck deck" data-reveal="rail" aria-label="Furniture styling ideas" aria-roledescription="carousel" {...deck.bindings}>
+      <h2 id="review-title" className="section-title text-center" data-reveal>Ideas for Your Rooms</h2>
+      <div className="review-deck deck" data-reveal="rail" aria-label="Room styling ideas" aria-roledescription="carousel" {...deck.bindings}>
         {reviews.map(({ name, key, quote }, index) => <figure key={key} data-slide data-active={deck.active === index}
           inert={deck.active !== index} aria-label={`${index + 1} of ${reviews.length}`} className="review-slide deck-slide">
           <Photo className="review-portrait" file={`${key}.jpg`} />

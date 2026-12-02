@@ -32,6 +32,7 @@ button { cursor: pointer; }
 button:disabled { cursor: default; }
 button, input, select, textarea { font: inherit; }
 img { display: block; }
+.photo { display: contents; }
 figure, blockquote, p, ul, h1, h2, h3 { margin: 0; }
 ul { padding: 0; list-style: none; }
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #6b8feb; outline-offset: 3px; }
@@ -126,6 +127,12 @@ ul { padding: 0; list-style: none; }
 .hero-products { position: absolute; z-index: 1; inset: auto 3% -38px auto; width: min(50%, 558px); height: min(78%, 535px); }
 .hero-product { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right bottom; opacity: 0; }
 .hero-product[data-current='true'] { z-index: 1; opacity: 1; }
+@media (min-width: 810px) {
+  .hero-product[data-product='sofa'] {
+    inset: auto 0 28px auto;
+    width: min(51vw, 700px);
+  }
+}
 .hero-feature { position: relative; z-index: 2; display: grid; justify-items: start; gap: 20px; width: fit-content; }
 .hero-feature h2 { font-size: clamp(27px, 3.3vw, 48px); line-height: 1.14; }
 .announcements { display: grid; align-items: center; min-height: 72px; padding-inline: var(--gutter); background: var(--ink); }
@@ -159,12 +166,19 @@ ul { padding: 0; list-style: none; }
 .review-deck .arrows button:hover { color: var(--ink); background: white; border-color: white; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .overlay[open] > div { animation: panel-enter .3s cubic-bezier(.22, 1, .36, 1); }
+  .cart-panel { --panel-start-x: 40px; }
+  .menu-panel { --panel-start-y: -18px; }
   .hero-background, .hero-product { transition: opacity .95s ease; }
   .announcement-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 5% 95%, transparent); }
   .announcement-track { animation: marquee 28s linear infinite; }
   .announcement-track ul[aria-hidden='true'] { display: flex; }
   .announcements:is(:hover, :focus-within) .announcement-track { animation-play-state: paused; }
   .social-track { animation: marquee 40s linear infinite; }
+}
+
+@keyframes panel-enter {
+  from { opacity: 0; transform: translate(var(--panel-start-x, 0), var(--panel-start-y, 0)); }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -201,8 +215,8 @@ ul { padding: 0; list-style: none; }
 .offer-background { position: absolute; inset: 0; background: var(--ink); }
 .offer-middle, .offer-side, .offer-side a { position: relative; min-width: 0; height: 100%; display: block; }
 .offer-middle { display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; }
-.offer-middle > img, .offer-right img, .offer-left-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.offer-middle > img { left: -40%; width: 190%; max-width: none; object-fit: cover; object-position: center top; opacity: .1; }
+.offer-middle img, .offer-right img, .offer-left-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.offer-middle img { left: -40%; width: 190%; max-width: none; object-fit: cover; object-position: center top; opacity: .1; }
 .offer-right img { object-fit: cover; object-position: center bottom; }
 .offer-copy { position: relative; padding: 24px 15px; }
 .offer-copy .pill { margin-bottom: 19px; border-color: #fff7; }
@@ -284,7 +298,7 @@ ul { padding: 0; list-style: none; }
 .social-overlay { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; gap: 20px; color: white; width: min(95%, 326px); }
 .social-overlay h2 { font-size: var(--subtitle); letter-spacing: -.03em; line-height: 1.16; }
 .membership { background: var(--ink); color: #fff; height: 500px; position: relative; display: grid; place-items: center; text-align: center; isolation: isolate; }
-.membership > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; z-index: -2; }
+.membership img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; z-index: -2; }
 .membership::after { content: ''; position: absolute; inset: 0; background: #0009; z-index: -1; }
 .membership-content { width: min(calc(100% - 2 * var(--gutter)), 418px); }
 .membership-content p { font-size: 20px; line-height: 1.5; margin-top: 7px; }

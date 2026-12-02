@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { amount, articles, catalog, collectionsBySlug, colors, money, shopItems } from './catalog'
 import { reviews } from './content'
 import { Banner, BlogCard, ProductCard } from './home'
 import { ArrowControls, Cta, Icon, Photo, Quantity } from './ui'
 import { AboutPage } from './about'
+import { refreshMotion, useMotion } from './motion'
+import { productGallerySizes } from './photo-sources'
+
+const pageReveals = '[data-page-reveal], .related-articles .blog-card, .product-disclosures, .detail-reviews'
 
 function PageBanner({ title, text, image, children, variant }) {
   return <section className={`page-banner${image ? '' : ' page-banner-light'}${variant ? ` page-banner-${variant}` : ''}`}>
-    {image && <Photo className="page-banner-image" file={image} eager />}
+    {image && <Photo className="page-banner-image" file={image} sizes="100vw" eager fetchPriority="high" />}
     {children}
     <div className="page-banner-copy page-width"><h1>{title}</h1>{text && <p>{text}</p>}</div>
   </section>
@@ -43,28 +44,28 @@ const madeToOrder = new Set([
 
 function ShopFilters({ types, selected, availability, collection, onType, onAvailability, reset }) {
   return <div className="shop-filters">
-    <fieldset><legend>Categories</legend>{types.map((type) => <label key={type}><input type="checkbox" checked={selected.includes(type)} onChange={() => onType(type)} />{type}</label>)}</fieldset>
-    <nav aria-label="Collections"><h2>Collection</h2>{shopCollections.map(([name, slug]) => <a key={slug} aria-current={collection === slug ? 'page' : undefined} href={`/shop/${slug}`}><span className="filter-check" aria-hidden="true" />{name}</a>)}</nav>
+    <fieldset><legend>Furniture type</legend>{types.map((type) => <label key={type}><input type="checkbox" checked={selected.includes(type)} onChange={() => onType(type)} />{type}</label>)}</fieldset>
+    <nav aria-label="Collections"><h2>Collections</h2>{shopCollections.map(([name, slug]) => <a key={slug} aria-current={collection === slug ? 'page' : undefined} href={`/shop/${slug}`}><span className="filter-check" aria-hidden="true" />{name}</a>)}</nav>
     <fieldset className="availability-filters"><legend>Availability</legend>{['In Stock', 'Make to Order'].map((option) => <button type="button" className="filter-chip" key={option} aria-pressed={availability.includes(option)} onClick={() => onAvailability(option)}>{option}</button>)}</fieldset>
-    <button className="solid-button" type="button" onClick={reset}>Reset filters</button>
+    <button className="solid-button" type="button" onClick={reset}>Clear filters</button>
   </div>
 }
 
 function ShopTail() {
   const benefits = [
-    ['truck', 'Free Shipping', 'Prompt delivery on every order'],
-    ['payment', 'Flexible Payment', 'Options at checkout'],
-    ['return', 'Easy Returns', 'A simple seven-day return window'],
-    ['support', 'Online Support', 'Find help online when you need it'],
+    ['truck', 'Free Delivery', 'Shipping is included with every order'],
+    ['payment', 'Payment Options', 'See available methods at checkout'],
+    ['return', 'Seven-Day Returns', 'Contact us within the return window'],
+    ['support', 'Online Help', 'Reach our team when you need a hand'],
   ]
   return <>
     <section className="page-width shop-feature">
       <div className="shop-feature-copy" data-page-reveal>
-        <h2 className="section-title">Furniture That Fits Your Space</h2>
-        <p>DCRAFTS makes furniture for spaces of all sizes, from a snug city apartment to a workspace shared by many.</p>
-        <Cta to="/shop/office" plain>Browse collections</Cta>
+        <h2 className="section-title">Furnish the Space You Have</h2>
+        <p>Find pieces sized for the way you use your space, from compact apartments to shared workrooms.</p>
+        <Cta to="/shop/office" plain>Explore the collections</Cta>
       </div>
-      <Photo file="shop-dining.png" alt="Dining chair in a furnished room" data-page-reveal />
+      <Photo file="shop-dining.png" alt="Oak dining chairs around a round table" data-page-reveal />
     </section>
     <section className="shop-benefits" aria-label="Shopping benefits">
       <div className="page-width">
@@ -88,7 +89,7 @@ function ShopPage({ collection }) {
   })
   const visibleItems = selected.length || madeToOrderOnly ? filtered : filtered.slice(0, limit)
 
-  useEffect(() => { ScrollTrigger.refresh() }, [visibleItems.length])
+  useEffect(refreshMotion, [visibleItems.length])
 
   function toggle(value, setter) {
     setLimit(9)
@@ -103,12 +104,12 @@ function ShopPage({ collection }) {
   }
 
   return <>
-    <PageBanner variant="shop" title={title} text="Everyday furniture with comfort built in" image="shop-banner.png">
+    <PageBanner variant="shop" title={title} text="Comfortable pieces for the rooms you use most" image="shop-banner.png">
       <div className="page-width shop-banner-scene">
         <div className="shop-banner-art">
           <span className="shop-banner-orbit shop-banner-orbit-upper" aria-hidden="true" /><span className="shop-banner-orbit shop-banner-orbit-lower" aria-hidden="true" />
-          <Photo className="shop-banner-object shop-banner-chair" file="shop-chair.png" eager />
-          <Photo className="shop-banner-object shop-banner-cabinet" file="shop-cabinet.png" eager />
+          <Photo className="shop-banner-object shop-banner-chair" file="shop-chair.png" sizes="(max-width: 809px) 178px, 385px" eager />
+          <Photo className="shop-banner-object shop-banner-cabinet" file="shop-cabinet.png" sizes="(max-width: 809px) 89px, 192px" eager />
         </div>
       </div>
     </PageBanner>
@@ -120,8 +121,8 @@ function ShopPage({ collection }) {
       </aside>
       <div className="shop-results" data-page-reveal>
         {visibleItems.length ? <div className="product-grid">{visibleItems.map((item) => <CatalogCard item={item} key={item.slug} />)}</div>
-          : <p className="no-items" role="status">No pieces fit your current filters.</p>}
-        {filtered.length > visibleItems.length && <button className="solid-button shop-load-more" type="button" onClick={() => setLimit((current) => current + 9)}>Load more</button>}
+          : <p className="no-items" role="status">No pieces match these filters.</p>}
+        {filtered.length > visibleItems.length && <button className="solid-button shop-load-more" type="button" onClick={() => setLimit((current) => current + 9)}>Show more pieces</button>}
       </div>
     </section>
     <ShopTail />
@@ -135,15 +136,16 @@ function ProductPage({ item, addToCart }) {
   const person = reviews[review]
   const file = variantImage(item, color)
   const description = item.slug === 'modern-armchair'
-    ? 'A deep seat and soft upholstery make this armchair a comfortable place to read, unwind, or settle in for a conversation.'
-    : `${item.name} pairs a simple silhouette with an understated finish for the ${item.collection === 'lamps' ? 'room' : item.collection === 'living' ? 'living room' : item.collection}.`
+    ? 'Settle into a deep, softly upholstered seat with room to read or linger over a conversation.'
+    : `The ${item.name} brings a simple shape and an understated finish to the ${item.collection === 'lamps' ? 'room' : item.collection === 'living' ? 'living room' : item.collection}.`
   const related = [...collectionsBySlug[item.collection], ...shopItems].filter((product, index, all) => product.slug !== item.slug && all.findIndex((entry) => entry.slug === product.slug) === index).slice(0, 3)
 
   return <div className="page-width product-detail">
     <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span>{item.name}</span></nav>
     <section className="product-detail-grid">
-      <div className="product-gallery"><Photo key={file} className="primary-product" file={file} alt={`${item.name} in ${colors[color][0]}`} eager />
-        {item.slug === 'modern-armchair' && <div className="product-thumbnails">{colors.map(([label], index) => <button key={label} aria-label={`${label} photo`} aria-pressed={color === index} onClick={() => select(index)}><Photo file={variantImage(item, index)} /></button>)}</div>}
+      <div className="product-gallery"><Photo key={file} className="primary-product" file={file} alt={`${item.name} in ${colors[color][0]}`}
+        sizes={productGallerySizes} eager fetchPriority="high" />
+        {item.slug === 'modern-armchair' && <div className="product-thumbnails">{colors.map(([label], index) => <button key={label} aria-label={`${label} photo`} aria-pressed={color === index} onClick={() => select(index)}><Photo file={variantImage(item, index)} sizes="(max-width: 809px) 69px, 92px" /></button>)}</div>}
       </div>
       <div className="product-summary"><h1>{item.name}</h1><p className="product-price">{item.price}{item.old && <s>{item.old}</s>}</p><p className="product-intro">{description}</p>
         <p className="product-color">Color <span>{colors[color][0]}</span></p><Swatches value={color} change={select} />
@@ -152,14 +154,14 @@ function ProductPage({ item, addToCart }) {
       </div>
     </section>
     <div className="product-disclosures">
-      <details open><summary>About This Piece</summary><p>{description}</p></details>
+      <details open><summary>A Closer Look</summary><p>{description}</p></details>
       <details><summary>Specifications</summary><dl><dt>Collection</dt><dd>{item.collection}</dd><dt>Category</dt><dd>{item.type}</dd><dt>Color</dt><dd>{colors[color][0]}</dd></dl></details>
-      <details><summary>Shipping and returns</summary><p>See our <a href="/legal/shipping">shipping information</a> and <a href="/legal/refund-policy">return policy</a>.</p></details>
+      <details><summary>Shipping and returns</summary><p>Read our <a href="/legal/shipping">shipping guide</a> and <a href="/legal/refund-policy">returns and refunds policy</a>.</p></details>
     </div>
-    <section className="detail-reviews"><h2 className="sub-title">Furniture in Daily Use</h2><figure><Photo file={`${person.key}.jpg`} /><div><blockquote>{person.quote}</blockquote><figcaption>{person.name}</figcaption></div></figure>
-      <ArrowControls label="Furniture styling ideas" move={(direction) => setReview((review + direction + reviews.length) % reviews.length)} />
+    <section className="detail-reviews"><h2 className="sub-title">Ideas for Everyday Use</h2><figure><Photo file={`${person.key}.jpg`} sizes="103px" /><div><blockquote>{person.quote}</blockquote><figcaption>{person.name}</figcaption></div></figure>
+      <ArrowControls label="Room styling ideas" move={(direction) => setReview((review + direction + reviews.length) % reviews.length)} />
     </section>
-    <section className="detail-related"><h2 className="sub-title">More to explore</h2><div className="product-grid">{related.map((product) => <ProductCard key={product.slug} item={product} />)}</div></section>
+    <section className="detail-related"><h2 className="sub-title">Other Pieces to Consider</h2><div className="product-grid">{related.map((product) => <ProductCard key={product.slug} item={product} />)}</div></section>
   </div>
 }
 
@@ -168,13 +170,13 @@ const blogTopics = [['All', ''], ['Furniture Guides', 'furniture-guides'], ['Off
 function BlogPage({ search }) {
   const category = blogTopics.find(([, slug]) => slug === new URLSearchParams(search).get('blog-category')) ?? blogTopics[0]
   const posts = category[1] ? articles.filter((article) => article.category === category[0]) : articles
-  useEffect(() => { ScrollTrigger.refresh() }, [category])
+  useEffect(refreshMotion, [category])
 
   return <>
-    <PageBanner variant="blog" title="Articles" text="Read about furnishing rooms, working comfortably, and finding your style" image="blog-banner.jpg" />
-    <section className="page-width articles-list articles-index" aria-label="Articles">
+    <PageBanner variant="blog" title="The Journal" text="Ideas for arranging a room, setting up a workspace, and finding furniture that fits" image="blog-banner.jpg" />
+    <section className="page-width articles-list articles-index" aria-label="Journal articles">
       <div className="article-topics" data-page-reveal>
-        <p>Explore by topic</p>
+        <p>Browse by topic</p>
         <nav aria-label="Article topics">{blogTopics.map(([label, slug]) => <a className="filter-chip" key={label}
           aria-current={category[1] === slug ? 'page' : undefined} href={slug ? `/blog?blog-category=${slug}` : '/blog'}>{label}</a>)}</nav>
       </div>
@@ -187,27 +189,27 @@ function BlogPage({ search }) {
 
 const articleGuides = {
   'design-styling-tips': [
-    ['Begin with your routine', 'Think through a typical day in the room. Pick furniture that supports those activities first and see what gaps remain after that.'],
-    ['Make the layout work', 'A curved chair can add a softer line and a place to settle. Compare the size of each piece and leave enough room to walk comfortably between them.'],
-    ['Mix a few textures', 'Combine visible grain, woven fabric, and matte surfaces in colors that work well together.'],
-    ['Give one piece the focus', 'Let the space around a favorite piece draw attention to its shape and finish.'],
-    ['Take a final pass', 'Put a few things away and keep what makes the room feel comfortable and useful.'],
+    ['Start with a Day in the Room', 'Picture a weekday in the room. Notice where you sit, set things down, or need a light. Choose pieces for those moments first, then see what is still missing.'],
+    ['Leave Room to Walk', 'A curved chair can soften a room full of straight lines. Check how much space it takes up and walk the route past it before you settle on a layout.'],
+    ['Vary the Surfaces', 'Try putting visible wood grain alongside woven fabric and a matte surface. Keep the colors close enough that the different textures can stand out.'],
+    ['Give a Favorite Piece Some Space', 'Leave a little open space beside the piece you want people to notice. Its shape and finish will be easier to see.'],
+    ['Edit the Room After Using It', 'Use the new layout for a few days. Put away what gets in the way and keep the things you reach for or enjoy seeing.'],
   ],
-  'office-setup-ideas': [['Give yourself room', 'Leave an open patch of desk beside the tools you use most.'], ['Check the light', 'Position the desk away from glare and switch on a task lamp as the room gets darker.'], ['Set your sitting height', 'Adjust your seat and work surface so you can sit comfortably and move around without strain.']],
-  'home-décor-inspiration': [['Pick the main piece', 'Start with the piece you’ll use most and arrange the rest of the room around it.'], ['Tie old and new together', 'Repeat a wood tone or fabric texture to link a new purchase with pieces you already have.'], ['Open up the layout', 'Space out the larger pieces so the room has clear paths and feels restful.']],
-  'modern-living-essentials': [['Start with the basics', 'Choose a seat you like, a table you can reach easily, and lights suited to your everyday tasks.'], ['Keep walkways open', 'Leave an easy route from the doorway to seats and cupboards.']],
-  'workday-workspace-upgrade': [['Reorder your supplies', 'Keep daily supplies close by and file away the things you only need occasionally.'], ['Move during the day', 'Make room to get up, stretch, or tackle a different task between seated work.']],
-  'dining-mood-table-design': [['Allow room for serving', 'Leave space for platters on the table and check that each chair can slide out easily.'], ['Soften the lighting', 'Keep the light above the table gentle and bring texture in through linens and dishes.']],
-  'comfort-driven-design': [['Pay attention to posture', 'Sit the way you do at home when checking whether a chair or sofa is the right size.'], ['Check the whole seat', 'The feel of a seat depends on its depth, backrest, and upholstery as well as its cushioning.']],
-  'thoughtful-furniture-choices': [['Measure the full route', 'Check the fit in the room and measure every turn and doorway along the delivery path.'], ['Consider upkeep at home', 'Choose surfaces and upholstery you can clean and maintain as part of your usual routine.']],
+  'office-setup-ideas': [['Clear a Stretch of Desk', 'Keep an open spot beside your everyday tools so you can spread out a notebook or move your keyboard when you need space.'], ['Watch Where the Light Falls', 'Check for glare on your screen as the sun moves. A task lamp can light the work in front of you when the room starts to darken.'], ['Adjust the Seat and Desk Together', 'Set your chair and work surface at heights that let your shoulders relax. Make sure you can shift position and stand up easily.']],
+  'home-décor-inspiration': [['Start with What You Reach For', 'Place the piece you use the most first. Work out where the rest belongs based on how you move around it.'], ['Repeat a Familiar Detail', 'Pick up a wood tone or fabric texture from something you already own. Repeating it once is often enough to make a new piece feel at home.'], ['Leave a Clear Route', 'Give larger pieces room between them and keep the usual walking paths clear. The room will feel easier to cross and less crowded.']],
+  'modern-living-essentials': [['Choose What You Use Every Day', 'Start with somewhere comfortable to sit, a surface within reach, and lighting for what you actually do in the room.'], ['Make the Room Easy to Cross', 'Walk from the doorway to the seats and storage. Move anything that makes you step around it or turn sideways.']],
+  'workday-workspace-upgrade': [['Store Supplies by How Often You Use Them', 'Keep daily supplies within reach and give the occasional ones a spot off the desk. You’ll have more room for the task in front of you.'], ['Make Space to Change Position', 'Leave enough room around the desk to stand and stretch. Use the change in position to start a task that takes you away from the chair for a moment.']],
+  'dining-mood-table-design': [['Make Space for the Meal', 'Leave a clear patch for serving dishes. Pull each chair back as though someone were getting up to check that there is enough room.'], ['Give the Table a Softer Light', 'Aim for an even, gentle light over the table. A cloth napkin or matte dish can bring texture without taking up more space.']],
+  'comfort-driven-design': [['Try the Seat the Way You’ll Use It', 'Try the positions you actually sit in at home. Check whether the chair supports you while you read, lean back, or talk with someone beside you.'], ['Look Beyond the Cushion', 'Pay attention to where the seat ends behind your knees and where the backrest meets your back. The depth, angle, and fabric affect how comfortable it feels.']],
+  'thoughtful-furniture-choices': [['Measure from the Door to the Room', 'Measure the space where the furniture will go and the narrowest points on the way there, including doorways and tight turns.'], ['Think About the Clean-Up', 'Consider how you’ll wipe the surface or clean the upholstery. Choose a finish you can look after with the time and supplies you already have.']],
 }
 
 function ArticlePage({ post }) {
   return <><PageBanner title={post.name} text={post.category} image={`blog-${post.image}.jpg`} />
-    <article className="reading-width article-body"><a href="/blog" className="back-link"><Icon name="left" size={17} /> All articles</a>
+    <article className="reading-width article-body"><a href="/blog" className="back-link"><Icon name="left" size={17} /> Back to the Journal</a>
       {articleGuides[post.slug].map(([heading, text], index) => <section key={heading}><h2>{heading}</h2><p>{text}</p>{index === 2 && <Photo file={`blog-${post.image}.jpg`} />}</section>)}
     </article>
-    <section className="page-width articles-list related-articles"><h2 className="sub-title">More From the Journal</h2><div className="blog-grid">{articles.filter((item) => item !== post).slice(0, 3).map((item) => <BlogCard key={item.slug} post={item} />)}</div></section>
+    <section className="page-width articles-list related-articles"><h2 className="sub-title">Keep Reading</h2><div className="blog-grid">{articles.filter((item) => item !== post).slice(0, 3).map((item) => <BlogCard key={item.slug} post={item} />)}</div></section>
   </>
 }
 
@@ -219,21 +221,21 @@ function ContactPage() {
     const text = `${fields.get('message')}\n\n${fields.get('name')}\n${fields.get('email')}`
     setDraft(`mailto:support@furnexa.com?subject=${encodeURIComponent(fields.get('subject'))}&body=${encodeURIComponent(text)}`)
   }
-  return <><PageBanner variant="contact" title="Let’s talk furniture" text="Ask us about finding the right piece, putting a room together, or checking on an order." />
+  return <><PageBanner variant="contact" title="How Can We Help?" text="Get help finding a piece, planning a room, or checking an order." />
     <div className="page-width contact-layout">
       <div className="support-copy">
         <section className="contact-info" data-page-reveal="top 62%">
           <span className="contact-icon"><Icon name="support" size={24} /></span>
-          <div><h2>Help with your order</h2><p>Call or email our team about an order, a return, or a piece you’re considering. We can help you compare options and answer questions about the collection.</p>
+          <div><h2>Talk to Customer Care</h2><p>Call or email us to ask about an order or return. If you’re still deciding, we can help you compare pieces in the collection.</p>
             <dl><div><dt>Email</dt><dd><a href="mailto:support@furnexa.com">support@furnexa.com</a></dd></div>
               <div><dt>Phone</dt><dd><a href="tel:+15551234567">+1 (555) 123-4567</a></dd></div>
-              <div><dt>Available</dt><dd>Mon–Fri, 9am–6pm EST</dd></div></dl>
+              <div><dt>Hours</dt><dd>Mon–Fri, 9am–6pm EST</dd></div></dl>
           </div>
         </section>
         <section className="contact-showroom">
           <div className="contact-info" data-page-reveal="top 88%">
             <span className="contact-icon"><Icon name="map" size={24} /></span>
-            <div><h2>Come by our showroom</h2><p>See the collection up close, try out a seat, and see how different finishes and pieces look together.</p>
+            <div><h2>Visit the Showroom</h2><p>See how the finishes look in person, try a seat, and get a sense of how the pieces work together.</p>
               <address><Icon name="location" size={24} /><span>123 Modern Lane, Design City, CA 90001, USA</span></address>
             </div>
           </div>
@@ -242,20 +244,20 @@ function ContactPage() {
           </div>
         </section>
         <section className="contact-connect" data-page-reveal>
-          <h2>Find Us Online</h2><div className="contact-socials">
+          <h2>Connect with DCRAFTS</h2><div className="contact-socials">
             {[['instagram', 'Instagram', 'https://www.instagram.com/'], ['facebook', 'Facebook', 'https://facebook.com/'], ['twitter', 'X', 'https://x.com/']].map(([icon, label, url]) =>
               <a key={icon} href={url} target="_blank" rel="noreferrer"><Icon name={icon} size={20} /><span>{label}</span></a>)}
           </div>
         </section>
       </div>
       <form className="contact-form" aria-labelledby="contact-form-title" onChange={() => setDraft('')} onSubmit={prepareMessage} data-page-reveal="top 62%">
-        <div><h2 id="contact-form-title">Write to our team</h2><p>Tell us what’s on your mind.</p></div>
+        <div><h2 id="contact-form-title">Send Us a Note</h2><p>Let us know what you need help with.</p></div>
         <div className="contact-fields">
           <label htmlFor="contact-name">Name<input id="contact-name" name="name" placeholder="Taylor Reed" autoComplete="name" required /></label>
           <label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" placeholder="taylor@example.com" autoComplete="email" required /></label>
           <label htmlFor="contact-subject">Subject<select id="contact-subject" name="subject" defaultValue="General Inquiry"><option>General Inquiry</option></select></label>
-          <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" placeholder="What can we help you with?" rows="5" required /></label>
-          {draft ? <p role="status"><a className="solid-button" href={draft}>View email draft</a></p> : <Cta type="submit">Send Message</Cta>}
+          <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" placeholder="Tell us about your question or order" rows="5" required /></label>
+          {draft ? <p role="status"><a className="solid-button" href={draft}>Open email draft</a></p> : <Cta type="submit">Prepare Email</Cta>}
         </div>
       </form>
     </div></>
@@ -263,55 +265,55 @@ function ContactPage() {
 
 const questions = {
   'Orders and payment': [
-    ['How do I order furniture online?', 'Pick a piece, choose its color and quantity, then add it to the cart. In this preview your choices are saved in the current browser.'],
-    ['What can I use to pay for an order?', 'Ask our support team which payment options are available.'],
-    ['Can I change or cancel an existing order?', 'Send your order details to support as soon as you can.'],
-    ['Can I buy a gift card or voucher through the shop?', 'Check with our team to see whether gift cards are available.'],
-    ['Where should I enter a discount or promo code?', 'Apply an active code at checkout when online ordering is available.'],
-    ['Will my selections still be there when I return?', 'Items stay in the preview cart when you come back using the same browser.'],
-    ['Will the preview ask for my payment information?', 'Payment details are never requested or processed by this preview.'],
-    ['Who can I call about placing an order?', 'Call our support team for help with the ordering process.'],
+    ['How do I add furniture to my cart?', 'Open a product, choose a color and quantity, and add it to your cart. This preview saves those choices in the browser you’re using.'],
+    ['Which payment methods are available?', 'Contact customer care to confirm which payment methods you can use.'],
+    ['Can I update or cancel an order I placed?', 'Get in touch as soon as possible and include your order details so we can look it up.'],
+    ['Does DCRAFTS offer gift cards?', 'Ask customer care whether gift cards are available.'],
+    ['Where do I enter a promo code?', 'When online ordering is available, enter a valid promo code at checkout.'],
+    ['Does my cart stay saved between visits?', 'Open the preview again in the same browser to find the items you saved.'],
+    ['Will I need to enter payment details here?', 'This preview leaves payments disabled and collects no payment information.'],
+    ['Who can help me place an order?', 'Call customer care to talk through the ordering process.'],
   ],
-  'Shipping and delivery': [['What delivery options are there?', 'Find delivery and tracking details in the shipping guide.'], ['Where do I track my order?', 'Look for the tracking details that came with your shipment, or contact our support team.']],
-  'Returns and exchanges': [['Who do I contact for a return?', 'Tell our support team which item you’re returning and include the order details.'], ['Is an exchange possible?', 'Our team can check which replacements and exchange options are available.']],
-  'Furniture care': [['What’s the best way to clean a piece?', 'Use the care directions for your piece’s particular material and finish.'], ['How can I care for a wood surface?', 'Put down mats or coasters and clean up any spills as soon as they happen.']],
+  'Shipping and delivery': [['How can I check my delivery options?', 'See the shipping guide for delivery options and tracking information.'], ['How do I follow my delivery?', 'Check your shipping confirmation for tracking details. Customer care can help if you can’t find them.']],
+  'Returns and exchanges': [['How do I start a return?', 'Contact customer care with your order details and the name of the item you’d like to return.'], ['Can I ask for an exchange?', 'We can check replacement stock and explain your exchange options.']],
+  'Furniture care': [['How should I clean my furniture?', 'Follow the care instructions for the specific material and finish on your piece.'], ['How do I look after a wood surface?', 'Use coasters or mats to protect the surface and wipe up spills promptly.']],
 }
 
 function FaqPage() {
   const [selected, setSelected] = useState(Object.keys(questions)[0])
-  return <><PageBanner title="Frequently Asked Questions" text="Find help with buying furniture, arranging delivery, returning an item, and caring for your pieces." />
+  return <><PageBanner title="Answers to Common Questions" text="Find answers about ordering, delivery, returns, and caring for your furniture." />
     <section className="page-width faq-layout" aria-label="Frequently asked questions">
       <div className="faq-topics" role="group" aria-label="FAQ topics">{Object.keys(questions).map((topic) => <button key={topic} onClick={() => setSelected(topic)} aria-pressed={topic === selected}>{topic}</button>)}</div>
       <div className="faq-answers" key={selected}>{questions[selected].map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </section>
-    <Banner title="Need a Hand?" text="Talk to our team about finding the right furniture." button="Contact support" to="/contact-us" media="faq-banner.jpg" />
+    <Banner title="Still Have a Question?" text="Get help comparing pieces and finding the right fit for your room." button="Get in touch" to="/contact-us" media="faq-banner.jpg" />
   </>
 }
 
 const policies = {
-  shipping: ['Shipping', ['Standard shipping at no cost', 'Expedited shipping', 'International shipping', 'Following your shipment', 'Before delivery day', 'If an item arrives damaged']],
-  'refund-policy': ['Refund Policy', ['Items eligible for return', 'Starting a return', 'When refunds are issued', 'Replacing an item', 'How to report a problem', 'Damage on arrival']],
-  'privacy-policy': ['Privacy Policy', ['What the browser saves', 'How contact details are used', 'Payment details', 'Local browser storage', 'When information is sent', 'Removing stored information']],
-  terms: ['Terms', ['Using the storefront', 'Browsing the collection', 'Prices and payment', 'Selections and orders', 'Delivery services', 'Photos and typefaces']],
+  shipping: ['Shipping Guide', ['Free standard shipping', 'Faster delivery options', 'Delivery outside your country', 'Tracking your delivery', 'Preparing for delivery', 'Reporting damage after delivery']],
+  'refund-policy': ['Returns and Refunds', ['What qualifies for a return', 'Requesting a return', 'Refund method and timing', 'Requesting a replacement', 'What to include when reporting a problem', 'What to save if an item arrives damaged']],
+  'privacy-policy': ['Privacy Policy', ['Cart details saved in your browser', 'How the contact form works', 'Payment information', 'Your cart between visits', 'Sending a contact message', 'Clearing saved cart details']],
+  terms: ['Store Terms', ['Using this preview', 'Viewing product information', 'Price currency and payment availability', 'What a saved cart means', 'Checking delivery options', 'Image and font rights']],
 }
 
 const policyNotes = {
-  shipping: ['Ask our team which shipping services reach your address.', 'Check for faster shipping before you place your order.', 'Shipping options and timing vary by destination.', 'Look for the tracking details in your shipping confirmation.', 'Check doorway widths and clear the delivery route ahead of time.', 'Send our team clear photos of the damage and your order details.'],
-  'refund-policy': ['Whether a piece can be returned depends on its condition, the item, and your order terms.', 'Tell our team what you ordered and why you’d like to return it.', 'Our team can explain how your refund will be issued and when to expect it.', 'Check with our team to see if a replacement is in stock.', 'Describe what happened and attach photos and order information when relevant.', 'Save the box and take photos of the damage before reaching out to our team.'],
-  'privacy-policy': ['Your browser saves the pieces, colors, and quantities selected in the cart.', 'What you type in the contact form is used to create an email draft.', 'This storefront preview never requests payment details.', 'The browser keeps a local copy of your cart for your next visit.', 'Your contact details are sent only when you send the drafted message from your email app.', 'Remove your saved choices by emptying the cart or clearing this site’s browser data.'],
-  terms: ['You’re viewing a local preview of the DCRAFTS shop.', 'You can browse products and their details here.', 'Prices appear in US dollars. Payments are unavailable in this preview.', 'Items in the cart remain selections in this preview.', 'Ask our team about shipping options before placing an order.', 'Photography and fonts remain the property of their respective rights holders.'],
+  shipping: ['Contact customer care to confirm which shipping services cover your address.', 'Ask about faster service before placing an order.', 'Your destination determines which services are available and how long delivery takes.', 'Use the tracking information in your shipping confirmation to follow your package.', 'Measure doorways in advance and clear the path from the entrance to the room.', 'Contact customer care with your order details and clear photos of the damage.'],
+  'refund-policy': ['Return eligibility depends on the piece, its condition, and the terms of your order.', 'Tell customer care which piece you ordered and why you’re requesting a return.', 'Contact customer care to confirm how your refund will be issued and when you can expect it.', 'Ask us to check whether we have a replacement available.', 'Explain the issue and include photos and order details that help show what happened.', 'Keep the packaging and photograph the damage before contacting customer care.'],
+  'privacy-policy': ['The cart stores your selected products, colors, and quantities in your browser.', 'The contact form uses the information you enter to prepare an email draft.', 'The preview collects no payment information.', 'A copy of your cart stays on this browser so you can return to it later.', 'Your contact details go with the message only if you send the draft from your email app.', 'Empty the cart or clear this site’s browser data to remove your saved selections.'],
+  terms: ['This site is a preview of the DCRAFTS storefront.', 'Use the preview to explore the collection and read product details.', 'Prices are listed in US dollars. Payment is unavailable in the preview.', 'Adding a piece to the cart saves your selection in the preview.', 'Contact customer care to confirm delivery options before ordering.', 'Rights to the photographs and typefaces belong to their respective rights holders.'],
 }
 
 function PolicyPage({ slug }) {
   const [title, headings] = policies[slug]
-  return <><PageBanner title={title} /><article className="reading-width article-body">{headings.map((heading, index) => <section key={heading}><h2>{index + 1}. {heading}</h2><p>{policyNotes[slug][index]}</p></section>)}<Cta to="/contact-us" plain>Contact support</Cta></article></>
+  return <><PageBanner title={title} /><article className="reading-width article-body">{headings.map((heading, index) => <section key={heading}><h2>{index + 1}. {heading}</h2><p>{policyNotes[slug][index]}</p></section>)}<Cta to="/contact-us" plain>Get in touch</Cta></article></>
 }
 
 function CheckoutPage({ cart }) {
   const total = cart.reduce((sum, { item, quantity }) => sum + amount(item.price) * quantity, 0)
-  return <><PageBanner title="Checkout" /><section className="reading-width article-body checkout-view" aria-label="Order summary"><h2>Order summary</h2>
-    {cart.length ? <><ul>{cart.map(({ key, item, color, quantity }) => <li key={key}><span>{item.name} · {colors[color][0]} × {quantity}</span><span>{money(amount(item.price) * quantity)}</span></li>)}</ul><p className="checkout-total">Subtotal <strong>{money(total)}</strong></p><p>This storefront preview cannot process online orders.</p></> : <p>You haven’t added any items yet.</p>}
-    <Cta to="/shop" plain>Continue shopping</Cta>
+  return <><PageBanner title="Checkout" /><section className="reading-width article-body checkout-view" aria-label="Your Order Summary"><h2>Your Order Summary</h2>
+    {cart.length ? <><ul>{cart.map(({ key, item, color, quantity }) => <li key={key}><span>{item.name} · {colors[color][0]} × {quantity}</span><span>{money(amount(item.price) * quantity)}</span></li>)}</ul><p className="checkout-total">Subtotal <strong>{money(total)}</strong></p><p>Online ordering is unavailable in this preview.</p></> : <p>Your cart is empty.</p>}
+    <Cta to="/shop" plain>Return to the shop</Cta>
   </section></>
 }
 
@@ -321,7 +323,7 @@ export function RoutePage({ path, search, cart, addToCart }) {
   try { slug = decodeURIComponent(slug ?? '') } catch { slug = '' }
   const item = catalog.find((product) => product.slug === slug)
   const post = articles.find((article) => article.slug === slug)
-  let page = <PageBanner title="Page not found" text="Browse the shop or head back to the homepage." />
+  let page = <PageBanner title="Page not found" text="Try the shop or return to the home page to find what you need." />
   if (area === 'shop' && (!slug || Object.hasOwn(collectionsBySlug, slug))) page = <ShopPage collection={slug} />
   else if (area === 'shop' && item) page = <ProductPage item={item} addToCart={addToCart} />
   else if (area === 'blog' && !slug) page = <BlogPage search={search} />
@@ -335,23 +337,20 @@ export function RoutePage({ path, search, cart, addToCart }) {
   useEffect(() => {
     const title = document.querySelector('main h1')?.textContent
     if (title) document.title = `${title} - DCRAFTS`
-    return () => { document.title = 'DCRAFTS - Furniture for Everyday Living' }
+    return () => { document.title = 'DCRAFTS - Furniture for Life at Home' }
   }, [path])
 
-  useGSAP(() => {
+  useMotion((gsap) => {
     const motion = gsap.matchMedia()
     motion.add('(prefers-reduced-motion: no-preference)', () => {
-      const opening = main.current.querySelectorAll('.page-banner-copy > *, .shop-banner-object, .about-hero-figure, .product-gallery, .product-summary')
-      if (opening.length) gsap.from(opening, { opacity: 0, y: 32, duration: 0.65, stagger: 0.08, ease: 'power3.out' })
-
-      for (const item of main.current.querySelectorAll('[data-page-reveal], .related-articles .blog-card, .product-disclosures, .detail-reviews')) {
+      for (const item of main.current.querySelectorAll(pageReveals)) {
         gsap.from(item, { opacity: 0, y: 40, duration: 0.85, ease: 'power3.out',
           scrollTrigger: { trigger: item, start: item.dataset.pageReveal || 'top 84%', once: true },
         })
       }
     })
     return () => motion.revert()
-  }, { scope: main })
+  }, { scope: main, observe: pageReveals, rootMargin: '0px 0px -200px' })
 
   const fullHero = usesFullHero(path)
   return <main ref={main} className={`inner-page${fullHero ? ' inner-page-overlay' : ''}`} id="main-content">{page}</main>

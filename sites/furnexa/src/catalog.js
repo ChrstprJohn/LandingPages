@@ -66,11 +66,11 @@ export const catalog = Object.values(collectionsBySlug).flat()
 
 export const articles = [...posts,
   ...[
-    ["Pieces for everyday living","modern-living-essentials","essentials","Furniture Guides"],
-    ["Make your desk work better","workday-workspace-upgrade","workspace","Office Design"],
-    ["Set a more inviting table","dining-mood-table-design","dining","Living Spaces"],
-    ["What makes a seat comfortable","comfort-driven-design","comfort","Furniture Guides"],
-    ["How to shop for furniture","thoughtful-furniture-choices","choices","Office Design"],
+    ["The Pieces You’ll Use Every Day","modern-living-essentials","essentials","Furniture Guides"],
+    ["A Desk Set Up for Your Workday","workday-workspace-upgrade","workspace","Office Design"],
+    ["Set a Table People Want to Stay At","dining-mood-table-design","dining","Living Spaces"],
+    ["What to Look for in a Comfortable Seat","comfort-driven-design","comfort","Furniture Guides"],
+    ["What to Check Before Buying Furniture","thoughtful-furniture-choices","choices","Office Design"],
   ].map(([name, slug, image, category]) => ({ name, slug, image, category })),
 ]
 

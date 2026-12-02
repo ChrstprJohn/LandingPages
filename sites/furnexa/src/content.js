@@ -1,5 +1,5 @@
 export const navigation = [
-  ['Home', '/'], ['Shop', '/shop'], ['About', '/about-us'], ['Blog', '/blog'], ['Contact', '/contact-us'],
+  ['Home', '/'], ['Shop', '/shop'], ['Our Studio', '/about-us'], ['Journal', '/blog'], ['Contact', '/contact-us'],
 ]
 
 export const categories = [
@@ -20,23 +20,23 @@ export const products = [
 ]
 
 export const reviews = [
-  { name: 'Home office', key: 'emily', quote: 'A sturdy desk and a supportive chair make a good starting point for a home office. Keep the surface open enough to move between tasks during the day.' },
-  { name: 'Living room', key: 'daniel', quote: 'Give the living room a spot to settle in at the end of the day. A deep seat and warm wood finishes can make the space feel inviting without adding clutter.' },
-  { name: 'Reading corner', key: 'sophia', quote: 'Create a reading corner with a seat you can lean back in, a nearby lamp, and a small table for whatever you like to keep within reach.' },
-  { name: 'Small spaces', key: 'alex', quote: 'A few well-proportioned pieces can make a smaller room feel warm and easy to use. Look for simple forms and leave space to walk between them.' },
+  { name: 'Home office', key: 'emily', quote: 'Start with a steady desk and a chair that supports you. Leave one area clear so you can switch from typing to writing without rearranging everything.' },
+  { name: 'Living room', key: 'daniel', quote: 'Give yourself somewhere to land at the end of the day. A deep seat and a warm wood finish can make the room feel inviting with very little else around them.' },
+  { name: 'Reading corner', key: 'sophia', quote: 'Set a comfortable chair beside a lamp and pull up a small table. A book, a drink, and a little light are all a reading corner really needs.' },
+  { name: 'Small spaces', key: 'alex', quote: 'In a small room, start with a few pieces that fit well. Leave a clear path between them so the room is easy to use when several people are home.' },
 ]
 
 export const posts = [
-  { name: 'A room in balance', slug: 'design-styling-tips', image: 'style', category: 'Furniture Guides' },
-  { name: 'Set up your workspace', slug: 'office-setup-ideas', image: 'office', category: 'Office Design' },
-  { name: 'Ideas for a lived-in home', slug: 'home-décor-inspiration', image: 'decor', category: 'Living Spaces' },
+  { name: 'How to Bring a Room into Balance', slug: 'design-styling-tips', image: 'style', category: 'Furniture Guides' },
+  { name: 'Set Up a Workspace That Fits', slug: 'office-setup-ideas', image: 'office', category: 'Office Design' },
+  { name: 'Make Your Home Feel Lived In', slug: 'home-décor-inspiration', image: 'decor', category: 'Living Spaces' },
 ]
 
 export const footerLinks = [
-  ['Explore', [['Home', '/'], ['Shop', '/shop'], ['About Us', '/about-us'], ['Blog', '/blog'], ['FAQ', '/faq']]],
-  ['Shop by room', [0, 3, 2, 1, 4].map((index) => [categories[index].name, `/shop/${categories[index].slug}`])],
-  ['Customer care', [
-    ['Shipping Information', '/legal/shipping'], ['Return & Refund Policy', '/legal/refund-policy'],
-    ['Privacy Policy', '/legal/privacy-policy'], ['Terms & Conditions', '/legal/terms'], ['Contact', '/contact-us'],
+  ['Discover', [['Home', '/'], ['Shop', '/shop'], ['Our Studio', '/about-us'], ['Journal', '/blog'], ['FAQs', '/faq']]],
+  ['Browse by room', [0, 3, 2, 1, 4].map((index) => [categories[index].name, `/shop/${categories[index].slug}`])],
+  ['Help and policies', [
+    ['Shipping Guide', '/legal/shipping'], ['Returns and Refunds', '/legal/refund-policy'],
+    ['Privacy Policy', '/legal/privacy-policy'], ['Store Terms', '/legal/terms'], ['Contact', '/contact-us'],
   ]],
 ]

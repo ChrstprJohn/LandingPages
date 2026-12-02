@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { categories, navigation } from './content'
 import { amount, articles, catalog, colors, money } from './catalog'
+import { photoSources, portraitHeroMedia, portraitHeroSizes } from './photo-sources'
 
 const icons = {
   search: <><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></>,
@@ -35,8 +34,17 @@ export function Icon({ name, size = 20 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[name]}</svg>
 }
 
-export function Photo({ file, alt = '', eager = false, ...props }) {
-  return <img src={`/media/${file}`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" {...props} />
+export function Photo({ file, alt = '', eager = false, sizes = '(max-width: 809px) 100vw, 50vw', ...props }) {
+  const sources = photoSources(file)
+  const image = <img src={`/media/${file}`} alt={alt} width={sources?.width} height={sources?.height}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" {...props} />
+  if (!sources) return image
+
+  return <picture className="photo">
+    {sources.portraitSrcSet && <source media={portraitHeroMedia} type="image/webp" srcSet={sources.portraitSrcSet} sizes={portraitHeroSizes} />}
+    <source type="image/webp" srcSet={sources.srcSet} sizes={sizes} />
+    {image}
+  </picture>
 }
 
 export function Logo() {
@@ -80,7 +88,6 @@ export function Header({ inner, cart, cartRequested, onCartUpdate }) {
   const [query, setQuery] = useState('')
   const dialog = useRef(null)
   const trigger = useRef(null)
-  const panelContent = useRef(null)
   const results = query.trim() ? searchItems.filter(([name]) => name.toLowerCase().includes(query.trim().toLowerCase())) : []
   const count = cart.reduce((total, line) => total + line.quantity, 0)
   const subtotal = cart.reduce((total, line) => total + amount(line.item.price) * line.quantity, 0)
@@ -99,15 +106,12 @@ export function Header({ inner, cart, cartRequested, onCartUpdate }) {
     return () => window.removeEventListener('scroll', updateHeader)
   }, [])
 
-  useGSAP(() => {
+  useLayoutEffect(() => {
     if (!panel) return
     const element = dialog.current
     element.showModal()
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.from(panelContent.current, { opacity: 0, x: panel === 'cart' ? 40 : 0, y: panel === 'menu' ? -18 : 0, duration: 0.3, ease: 'power2.out' })
-    }
     return () => { if (element.open) element.close() }
-  }, { dependencies: [panel], revertOnUpdate: true })
+  }, [panel])
 
   function open(event, next) {
     trigger.current = event.currentTarget
@@ -134,28 +138,28 @@ export function Header({ inner, cart, cartRequested, onCartUpdate }) {
     </header>
     {panel && <dialog ref={dialog} className={`overlay overlay-${panel}`} aria-label={{ cart: 'Your cart', menu: 'Menu', search: 'Search DCRAFTS' }[panel]}
       onCancel={(event) => { event.preventDefault(); close() }} onClick={(event) => { if (event.target === event.currentTarget) close() }}>
-      {panel === 'menu' && <div ref={panelContent} className="menu-panel">
+      {panel === 'menu' && <div className="menu-panel">
         <div className="page-width header-inner flex items-center justify-between"><Logo /><button className="round-button" aria-label="Close menu" onClick={close}><Icon name="close" /></button></div>
         <nav aria-label="Main navigation"><NavLinks close={close} /></nav>
       </div>}
-      {panel === 'search' && <div ref={panelContent} className="search-panel">
-        <label className="search-field flex items-center"><Icon name="search" /><span className="sr-only">Search</span><input autoFocus type="search" placeholder="Find a piece…" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      {panel === 'search' && <div className="search-panel">
+        <label className="search-field flex items-center"><Icon name="search" /><span className="sr-only">Search</span><input autoFocus type="search" placeholder="Search furniture, rooms, and articles" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
         {!!query.trim() && <ul className="search-results" aria-live="polite">
-          {results.length ? results.map(([name, path, photo]) => <li key={path}><a href={path} onClick={close}><Photo file={photo} alt="" />{name}<Icon name="right" size={18} /></a></li>) : <li className="no-results">No matches</li>}
+          {results.length ? results.map(([name, path, photo]) => <li key={path}><a href={path} onClick={close}><Photo file={photo} sizes="54px" fetchPriority="low" />{name}<Icon name="right" size={18} /></a></li>) : <li className="no-results">No results for this search</li>}
         </ul>}
       </div>}
-      {panel === 'cart' && <div ref={panelContent} className="cart-panel">
-        <div className="cart-heading flex items-center justify-between"><p>Your cart <span>{count}</span></p><button aria-label="Close cart" onClick={close}><Icon name="close" size={24} /></button></div>
-        {count === 0 ? <p className="empty-cart">No items in your cart</p> : <ul className="cart-lines">
+      {panel === 'cart' && <div className="cart-panel">
+        <div className="cart-heading flex items-center justify-between"><p>Shopping cart <span>{count}</span></p><button aria-label="Close cart" onClick={close}><Icon name="close" size={24} /></button></div>
+        {count === 0 ? <p className="empty-cart">Your cart is empty</p> : <ul className="cart-lines">
           {cart.map(({ item, color, key, quantity }) => <li key={key}>
-            <Photo file={item.file || `product-${item.image}.jpg`} />
+            <Photo file={item.file || `product-${item.image}.jpg`} sizes="88px" />
             <div><a href={`/shop/${item.slug}`} onClick={close}>{item.name}</a><p>{colors[color][0]} · {item.price}</p>
               <Quantity quantity={quantity} onChange={(value) => onCartUpdate(key, value)} />
               <button className="remove-line" onClick={() => onCartUpdate(key, 0)}>Remove</button>
             </div>
           </li>)}
         </ul>}
-        <div className="cart-total"><p>Subtotal <span>{money(subtotal)}</span></p>{count ? <a href="/checkout" className="solid-button" onClick={close}>Checkout</a> : <button type="button" disabled>Checkout</button>}</div>
+        <div className="cart-total"><p>Subtotal <span>{money(subtotal)}</span></p>{count ? <a href="/checkout" className="solid-button" onClick={close}>Go to checkout</a> : <button type="button" disabled>Go to checkout</button>}</div>
       </div>}
     </dialog>}
   </>

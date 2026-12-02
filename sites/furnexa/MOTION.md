@@ -16,4 +16,4 @@ Run the storefront from the workspace root with `pnpm --filter furnexa dev`. The
 | About | The title moves behind the arched chair image. The makers rail has previous and next controls, and the process poster becomes an inline player when clicked. | The marquee respects reduced motion. Maker controls scroll the portraits and wrap at the ends. Video loads when requested. |
 | Contact | The support details, map, social links, and form enter as the reader approaches each section. | ScrollTrigger reveals the blocks, and a valid form prepares a local email draft. |
 
-The reference-based animation durations and curves were estimated from the rendered pages. Reduced-motion mode removes automatic advances and spatial effects.
+The homepage renders its first slide immediately. Each later slide loads on demand and crossfades after both images decode. The scroll-animation bundle loads when a section approaches view or an interaction needs it. Reduced-motion mode removes automatic advances and spatial effects. On browsers that report Data Saver or a 3G-class connection, the first hero slide stays in place and optional scroll animations stay off.
