@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { refreshMotion } from './motion-loader.js'
 import { ArrowButton, ArrowLink, Donut, RouteHero, RouteSection, Seal, SectionTitle } from './ui.jsx'
 
 function RouteSeal({ children }) {
@@ -127,8 +127,8 @@ export function Delivery() {
     <RouteSection tone="pink" id="faq" className="delivery-faq">
       <div className="route-width route-split feature-split">
         <div className="article-copy"><SectionTitle label="faq" text="The short answers to the things people ask us most. Tap a question to open it.">GOT QUESTIONS?</SectionTitle><div className="route-note"><h3>still stuck?</h3><p>A real person replies within a day, usually much faster.</p><a className="small-link" href="/contact">contact us →</a></div></div>
-        <div className="faq-disclosures" onTransitionEnd={event => { if (event.propertyName === 'block-size') ScrollTrigger.refresh() }}>
-          {deliveryFaq.map(([group, entries], i) => <div key={group}><h3>{group}</h3>{entries.map(([question, answer], j) => <details key={question} open={i === 0 && j === 0 ? true : undefined} onToggle={() => ScrollTrigger.refresh(true)}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>)}
+        <div className="faq-disclosures" onTransitionEnd={event => { if (event.propertyName === 'block-size') refreshMotion() }}>
+          {deliveryFaq.map(([group, entries], i) => <div key={group}><h3>{group}</h3>{entries.map(([question, answer], j) => <details key={question} open={i === 0 && j === 0 ? true : undefined} onToggle={() => refreshMotion(true)}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>)}
         </div>
       </div>
     </RouteSection>

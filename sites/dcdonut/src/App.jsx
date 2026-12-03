@@ -1,18 +1,25 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { boxes, catalog, flavours, money, nav, promises, questions, reviews } from './content.js'
 import { cartLines, loadCart, saveCart } from './cart.js'
 import { ArrowLink, Display, Donut, Edge, RouteHero, Seal, Sparkle } from './ui.jsx'
-import { BoxBuilder, CartExtras, CartItems, CartPage, ProductPage, Shop } from './StorePages.jsx'
-import { Contact, Delivery, Legal, Locations, Story } from './InfoPages.jsx'
-import { useLandingMotion } from './motion.js'
+import { CartExtras, CartItems } from './CartItems.jsx'
+import { useLandingMotion } from './motion-loader.js'
+import { heroSizes } from './photos.js'
 import { loadTheme, saveTheme, themes } from './themes.js'
 import './routes.css'
 
 const ticker = ['belgian dark cocoa', 'baked at 5am', 'dunked twice', 'no shortcuts', 'boxes of 6 & 12', 'delivered warm']
-const path = location.pathname.replace(/\/+$/, '') || '/'
-const isHome = path === '/'
-const activeNav = `/${path.split('/')[1]}`
-const product = catalog.find(item => path === `/shop/${item.slug}`)
+const storePage = name => lazy(() => import('./StorePages.jsx').then(module => ({ default: module[name] })))
+const infoPage = name => lazy(() => import('./InfoPages.jsx').then(module => ({ default: module[name] })))
+const Shop = storePage('Shop')
+const BoxBuilder = storePage('BoxBuilder')
+const CartPage = storePage('CartPage')
+const ProductPage = storePage('ProductPage')
+const Story = infoPage('Story')
+const Locations = infoPage('Locations')
+const Delivery = infoPage('Delivery')
+const Contact = infoPage('Contact')
+const Legal = infoPage('Legal')
 const pageNames = { '/shop': 'Shop all donuts', '/build-a-box': 'Build a box', '/our-story': 'Our story', '/delivery': 'Delivery & FAQ', '/contact': 'Contact', '/find-a-shop': 'Find a shop', '/cart': 'Your box', '/privacy': 'Privacy policy', '/terms': 'Terms of service' }
 
 function Icon({ kind }) {
@@ -25,7 +32,9 @@ function Icon({ kind }) {
   )
 }
 
-function Navigation({ count, onBox }) {
+function Navigation({ count, onBox, path = '/' }) {
+  const isHome = path === '/'
+  const activeNav = `/${path.split('/')[1]}`
   const [menuOpen, setMenuOpen] = useState(false)
   const mobile = useRef(null)
   const toggle = useRef(null)
@@ -78,8 +87,9 @@ function Navigation({ count, onBox }) {
   )
 }
 
-function Hero({ count, onBox }) {
-  const [theme, setTheme] = useState(loadTheme)
+function Hero({ count, onBox, prerendered }) {
+  const [theme, setTheme] = useState(() => prerendered ? themes[0] : loadTheme())
+  useEffect(() => { if (prerendered) setTheme(loadTheme()) }, [prerendered])
 
   function nextTheme() {
     const next = themes[(themes.indexOf(theme) + 1) % themes.length]
@@ -102,7 +112,7 @@ function Hero({ count, onBox }) {
             {[0, 1, 2].map(group => <div className="ticker-group" key={group}>{ticker.map(label => <span key={label}>{label}<b>✦</b></span>)}</div>)}
           </div>
         </div>
-        <div className="hero-art"><Donut className="hero-donut" kind="hero" alt="Vanilla cookie crunch donut with dark chocolate drizzle" eager /></div>
+        <div className="hero-art"><Donut className="hero-donut" kind="hero" alt="Vanilla cookie crunch donut with dark chocolate drizzle" sizes={heroSizes} eager /></div>
         <p className="hero-copy">Rich chocolate donuts,<br />baked fresh every morning.</p>
         <div className="hero-action"><ArrowLink href="/shop">shop the drop</ArrowLink></div>
         <div className="sprinkles" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
@@ -122,7 +132,7 @@ function Flavour({ flavour, index, onAdd, recentlyAdded }) {
         <div className="flavour-stage">
           <div className="flavour-eyebrow flex items-center justify-between"><span>pick your dunk</span><small>0{index + 1} / 03</small></div>
           <div id={`flavour-${id}`}><Display className="flavour-word">{word}</Display></div>
-          <div className="flavour-art"><Donut className="flavour-image" kind={id} alt={alt} /></div>
+          <div className="flavour-art"><Donut className="flavour-image" kind={id} alt={alt} defer /></div>
           <div className="flavour-tag"><span>{name}</span></div>
           <div className="flavour-add">
             <button type="button" aria-label={`Add ${name} to your box`} onClick={() => onAdd(id)}>
@@ -313,26 +323,36 @@ function BoxDrawer({ dialog, lines, items, count, total, change, remove }) {
   )
 }
 
-export default function App() {
+function PageMotion({ page, isHome }) {
+  useLandingMotion(page, isHome)
+  useEffect(() => {
+    const fragment = location.hash.slice(1)
+    if (!isHome && fragment) document.getElementById(fragment)?.scrollIntoView()
+  }, [isHome])
+  return null
+}
+
+export default function App({ initialPath } = {}) {
+  const path = initialPath ?? (location.pathname.replace(/\/+$/, '') || '/')
+  const isHome = path === '/'
+  const product = catalog.find(item => path === `/shop/${item.slug}`)
   const page = useRef(null)
   const dialog = useRef(null)
   const addedTimer = useRef(null)
-  const [items, setItems] = useState(loadCart)
+  const [savedItems, setItems] = useState(() => initialPath ? null : loadCart())
+  const items = savedItems ?? {}
   const [recentlyAdded, setRecentlyAdded] = useState('')
   const lines = cartLines(items)
   const count = lines.reduce((sum, line) => sum + line.quantity, 0)
   const total = lines.reduce((sum, line) => sum + line.quantity * line.price, 0)
-  useLandingMotion(page, isHome)
-
-  useEffect(() => saveCart(items), [items])
+  useEffect(() => { if (savedItems) saveCart(savedItems) }, [savedItems])
   useEffect(() => {
+    if (initialPath) setItems(current => current ?? loadCart())
     const restoreCart = event => { if (event.persisted || event.key === 'dunkly-box-v1') setItems(loadCart()) }
     window.addEventListener('pageshow', restoreCart)
     window.addEventListener('storage', restoreCart)
     const name = product?.name || pageNames[path]
     if (!isHome) document.title = `${name || 'Page not found'} — dcdonut`
-    const fragment = location.hash.slice(1)
-    if (!isHome && fragment) document.getElementById(fragment)?.scrollIntoView()
     return () => {
       window.removeEventListener('pageshow', restoreCart)
       window.removeEventListener('storage', restoreCart)
@@ -341,7 +361,10 @@ export default function App() {
   useEffect(() => () => clearTimeout(addedTimer.current), [])
 
   function change(id, delta) {
-    setItems(current => ({ ...current, [id]: Math.max(0, (current[id] || 0) + delta) }))
+    setItems(current => {
+      const cart = current ?? loadCart()
+      return { ...cart, [id]: Math.max(0, (cart[id] || 0) + delta) }
+    })
   }
 
   function addFlavour(id, quantity = 1) {
@@ -352,7 +375,7 @@ export default function App() {
   }
 
   const openBox = () => dialog.current.showModal()
-  const remove = id => setItems(current => ({ ...current, [id]: 0 }))
+  const remove = id => setItems(current => ({ ...(current ?? loadCart()), [id]: 0 }))
   const cart = { lines, items, count, total, change, remove }
   const store = { add: addFlavour, recentlyAdded }
   const pages = {
@@ -370,15 +393,19 @@ export default function App() {
   return (
     <div ref={page} className={isHome ? 'page' : 'page route-page'}>
       {isHome ? <>
-        <Hero count={count} onBox={openBox} />
+        <Hero count={count} onBox={openBox} prerendered={Boolean(initialPath)} />
         <main>
           {flavours.map((flavour, index) => <Flavour key={flavour.id} flavour={flavour} index={index} onAdd={addFlavour} recentlyAdded={recentlyAdded} />)}
           <BoxPlans /><PromiseSection /><Reviews /><FAQ />
         </main>
+        <PageMotion page={page} isHome />
       </> : <>
-        <header className="route-header"><div className="hero-stage"><Navigation count={count} onBox={openBox} /></div></header>
+        <header className="route-header"><div className="hero-stage"><Navigation count={count} onBox={openBox} path={path} /></div></header>
         <main className="route-main">
-          {product ? <ProductPage item={product} {...store} /> : pages[path] || <RouteHero title="PAGE NOT FOUND" text="This page is out of the box."><ArrowLink href="/">back to dcdonut</ArrowLink></RouteHero>}
+          <Suspense fallback={null}>
+            {product ? <ProductPage item={product} {...store} /> : pages[path] || <RouteHero title="PAGE NOT FOUND" text="This page is out of the box."><ArrowLink href="/">back to dcdonut</ArrowLink></RouteHero>}
+            <PageMotion page={page} isHome={false} />
+          </Suspense>
         </main>
       </>}
       <Footer />

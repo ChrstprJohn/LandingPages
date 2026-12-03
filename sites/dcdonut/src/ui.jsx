@@ -1,7 +1,44 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { photo } from './photos.js'
 
-export function Donut({ kind, alt = '', className = '', eager = false }) {
-  return <img className={className} src={`${import.meta.env.BASE_URL}media/${kind}.png`} alt={alt} draggable="false" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
+export function Donut({ kind, alt = '', className = '', eager = false, sizes = '320px', fetchPriority, defer = false }) {
+  const { width, height, srcSet } = photo(kind)
+  const image = useRef(null)
+  const [ready, setReady] = useState(!defer)
+
+  useEffect(() => {
+    if (ready) return
+    if (!('IntersectionObserver' in window)) {
+      setReady(true)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect()
+        setReady(true)
+      }
+    }, { rootMargin: '300px 0px' })
+    function observe() {
+      observer.observe(image.current)
+    }
+
+    // Sticky flavour sections can intersect before a visitor starts scrolling.
+    if (window.scrollY || image.current.getBoundingClientRect().top < window.innerHeight) observe()
+    else window.addEventListener('scroll', observe, { once: true, passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', observe)
+      observer.disconnect()
+    }
+  }, [ready])
+
+  return (
+    <picture className="donut-photo">
+      <source type="image/webp" srcSet={ready ? srcSet : undefined} sizes={eager ? sizes : `auto, ${sizes}`} />
+      <img ref={image} className={className} src={ready ? `/media/${kind}.png` : undefined} width={width} height={height} alt={alt}
+        draggable="false" decoding="async" loading={eager ? 'eager' : 'lazy'} fetchPriority={fetchPriority ?? (eager ? 'high' : undefined)} />
+    </picture>
+  )
 }
 
 export function Edge() {
@@ -61,7 +98,7 @@ export function ArrowButton({ children, ...props }) {
 export function RouteHero({ title, label, text, art = [], children, className = '' }) {
   return (
     <section className={`route-hero ${className}`}>
-      {art.map((kind, index) => <div key={kind} className={`route-orbit route-orbit-${index}`}><Donut kind={kind} eager /></div>)}
+      {art.map((kind, index) => <div key={kind} className={`route-orbit route-orbit-${index}`}><Donut kind={kind} sizes="240px" fetchPriority="low" /></div>)}
       {label && <div className="route-label"><span className="eyebrow">{label}</span></div>}
       <Display as="h1" className="route-title">{title}</Display>
       <p className="route-intro-copy">{text}</p>
