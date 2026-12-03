@@ -7,7 +7,7 @@ The photographs below are stored locally in `public/stock` and are available und
 | `apartment-balconies.jpg` | [Pexels photograph 40747787](https://www.pexels.com/photo/40747787/) |
 | `architect-drafting.jpg` | [Pexels photograph 3760529](https://www.pexels.com/photo/3760529/) |
 | `architect-workspace.jpg` | [Pexels photograph 6614794](https://www.pexels.com/photo/6614794/) |
-| `brick-facade.jpg` | [Pexels photograph 30820686](https://www.pexels.com/photo/30820686/) |
+| `brick-facade.avif` | [Pexels photograph 30820686](https://www.pexels.com/photo/30820686/) |
 | `concrete-exterior.jpg` | [Pexels photograph 14390761](https://www.pexels.com/photo/14390761/) |
 | `concrete-pavilion.jpg` | [Pexels photograph 29797871](https://www.pexels.com/photo/29797871/) |
 | `construction-crane.jpg` | [Pexels photograph 31579486](https://www.pexels.com/photo/31579486/) |
@@ -16,7 +16,7 @@ The photographs below are stored locally in `public/stock` and are available und
 | `geometric-residences.jpg` | [Pexels photograph 5894319](https://www.pexels.com/photo/5894319/) |
 | `glass-building.jpg` | [Pexels photograph 10813067](https://www.pexels.com/photo/10813067/) |
 | `glass-house.jpg` | [Pexels photograph 28586202](https://www.pexels.com/photo/28586202/) |
-| `hero-building.jpg` | [Pexels photograph 18207358](https://www.pexels.com/photo/18207358/) |
+| `hero-building.avif` | [Pexels photograph 18207358](https://www.pexels.com/photo/18207358/) |
 | `hero-condominiums.jpg` | [Pexels photograph 24419854](https://www.pexels.com/photo/24419854/) |
 | `industrial-structure.jpg` | [Pexels photograph 40819901](https://www.pexels.com/photo/40819901/) |
 | `interior-renovation.jpg` | [Pexels photograph 15124969](https://www.pexels.com/photo/15124969/) |

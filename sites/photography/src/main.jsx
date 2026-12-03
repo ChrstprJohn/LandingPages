@@ -65,7 +65,10 @@ function Reel(){
     onPointerCancel={()=>{drag.current=null;motion.current?.resume()}}
     onPointerLeave={()=>{drag.current=null;motion.current?.resume()}}
     onClickCapture={e=>{if(drag.current?.moved){e.preventDefault();e.stopPropagation()}drag.current=null}}>
-    <div className="reel-track" ref={track}>{[0,1].map(copy=><div className="reel-set" key={copy} aria-hidden={!!copy}>{titles.map((title,i)=><a key={title} className="photo-card" href={`/works/${slugs[i]}`} tabIndex={copy?-1:0} draggable="false" onMouseEnter={e=>hover(e.currentTarget,true)} onMouseLeave={e=>hover(e.currentTarget,false)} onFocus={e=>{motion.current?.pause();hover(e.currentTarget,true)}} onBlur={e=>{motion.current?.resume();hover(e.currentTarget,false)}}><div className="card-content"><div className="photo-window"><img src={image('covers',i)} alt="" draggable="false" fetchPriority={!copy&&i===0?'high':copy?'low':undefined}/></div><span>{title}</span></div></a>)}</div>)}</div>
+    <div className="reel-track" ref={track}>{[0,1].map(copy=><div className="reel-set" key={copy} aria-hidden={!!copy}>{titles.map((title,i)=><a key={title} className="photo-card" href={`/works/${slugs[i]}`} tabIndex={copy?-1:0} draggable="false" onMouseEnter={e=>hover(e.currentTarget,true)} onMouseLeave={e=>hover(e.currentTarget,false)} onFocus={e=>{motion.current?.pause();hover(e.currentTarget,true)}} onBlur={e=>{motion.current?.resume();hover(e.currentTarget,false)}}><div className="card-content"><div className="photo-window"><img src={image('covers',i)}
+      srcSet={`/images/covers-${i}-560.webp 560w, /images/covers-${i}-1120.webp 1120w, ${image('covers',i)} 1600w`}
+      sizes="(max-width: 430px) 78vw, (max-width: 539px) 68vw, (max-width: 809px) 56vw, (max-width: 1023px) 30vw, 22.22vw"
+      alt="" draggable="false" fetchPriority={!copy&&i===0?'high':copy?'low':undefined}/></div><span>{title}</span></div></a>)}</div>)}</div>
   </section>
 }
 function Contact(){

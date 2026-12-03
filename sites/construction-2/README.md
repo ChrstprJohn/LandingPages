@@ -35,7 +35,7 @@ All 121 existing photo slots use stock images from [Pexels](https://www.pexels.c
 
 | Existing asset | Source |
 | --- | --- |
-| `about.jpg` | [Pexels photo](https://www.pexels.com/photo/35361402/) |
+| `about.avif` | [Pexels photo](https://www.pexels.com/photo/35361402/) |
 | `adam.png` | [Pexels photo](https://www.pexels.com/photo/7937752/) |
 | `alvarez.jpg` | [Unsplash photo](https://unsplash.com/photos/7s8ab4twHcI) |
 | `bennett.jpg` | [Pexels photo](https://www.pexels.com/photo/7031411/) |
@@ -50,7 +50,7 @@ All 121 existing photo slots use stock images from [Pexels](https://www.pexels.c
 | `crew.jpg` | [Pexels photo](https://www.pexels.com/photo/8961297/) |
 | `daniel.png` | [Pexels photo](https://www.pexels.com/photo/3760532/) |
 | `henderson.jpg` | [Pexels photo](https://www.pexels.com/photo/8962873/) |
-| `hero.jpg` | [Pexels photo](https://www.pexels.com/photo/35361403/) |
+| `hero.avif` | [Pexels photo](https://www.pexels.com/photo/35361403/) |
 | `liam.png` | [Pexels photo](https://www.pexels.com/photo/6568669/) |
 | `marcus.png` | [Pexels photo](https://www.pexels.com/photo/3831164/) |
 | `mehta.jpg` | [Pexels photo](https://www.pexels.com/photo/7203720/) |
@@ -154,5 +154,5 @@ All 121 existing photo slots use stock images from [Pexels](https://www.pexels.c
 | `service-management.jpg` | [Pexels photo](https://www.pexels.com/photo/8961298/) |
 | `service-outdoor.jpg` | [Unsplash photo](https://unsplash.com/photos/Ph3aYbb4wfE) |
 | `service-renovation.jpg` | [Pexels photo](https://www.pexels.com/photo/38275943/) |
-| `stats.jpg` | [Pexels photo](https://www.pexels.com/photo/18867516/) |
+| `stats.avif` | [Pexels photo](https://www.pexels.com/photo/18867516/) |
 | `whitmore.jpg` | [Pexels photo](https://www.pexels.com/photo/39362352/) |

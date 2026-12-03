@@ -1,4 +1,4 @@
-const photo = (id, alt) => ['web-' + id + '.jpg', alt]
+const photo = (id, alt) => ['web-' + id + '.avif', alt]
 
 const coding = photo(36496927, 'Developer working in a code editor on a laptop and monitor')
 const keyboard = photo(5926382, 'Hands typing code on a laptop')

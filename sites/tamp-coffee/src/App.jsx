@@ -150,8 +150,10 @@ function Hero() {
           const position = (index - active + featured.length + middle) % featured.length - middle
           return (
             <article className="drink" key={drink.slug} aria-hidden={Math.abs(position) > 1} data-position={position} style={{ '--position': position }}>
-              <img src={photo(drink.slug)} alt="" width="768" height="572"
-                fetchPriority={index === 0 ? 'high' : Math.abs(position) > 1 ? 'low' : undefined} />
+              {Math.abs(position) <= 2 && (
+                <img src={photo(drink.slug)} alt="" width="768" height="572"
+                  fetchPriority={position === 0 ? 'high' : Math.abs(position) === 2 ? 'low' : undefined} />
+              )}
               {Math.abs(position) === 1 && <button className="drink-select" type="button" aria-label={`Show ${drink.name}`}
                 onClick={(event) => {
                   if (event.detail === 0) gallery.current.focus({ preventScroll: true })

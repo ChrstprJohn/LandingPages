@@ -2,6 +2,38 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
+function ContactMap() {
+  const panel = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) {
+      setVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '160px' })
+    observer.observe(panel.current)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="contact-map-panel" ref={panel}>
+      <iframe
+        className="contact-map"
+        title="Map of central Manila"
+        src={visible ? 'https://www.google.com/maps?q=14.590,120.981&z=14&output=embed' : undefined}
+      />
+      <a className="contact-map-link" href="https://www.google.com/maps/search/?api=1&query=14.590%2C120.981">Open in Google Maps ↗</a>
+    </div>
+  )
+}
+
 function Home() {
   const hero = useRef(null)
 
@@ -23,10 +55,19 @@ function Home() {
     <section ref={hero} className="hero" aria-labelledby="hero-title">
       <div className="hero-inner frame">
         <h1 id="hero-title" aria-label="Brew Day">
-          <img src="/brew-day-headline.svg" alt="" width="1080" height="206" />
+          <img src="/brew-day-headline.svg" fetchPriority="high" alt="" width="1080" height="206" />
         </h1>
         <div className="cup" aria-hidden="true">
-          <img className="cup-photo" src="/peach-cup.png" alt="" width="1024" height="1536" />
+          <img
+            className="cup-photo"
+            src="/peach-cup-1024.webp"
+            srcSet="/peach-cup-360.webp 360w, /peach-cup-540.webp 540w, /peach-cup-720.webp 720w, /peach-cup-1024.webp 1024w"
+            sizes="(max-width: 680px) 88vw, min(47vw, 73svh)"
+            fetchPriority="high"
+            alt=""
+            width="1024"
+            height="1536"
+          />
         </div>
         <div className="hero-copy">
           <p>Quick espresso,<br />slow mornings.</p>
@@ -242,17 +283,7 @@ function App() {
           } />
         )}
         {(onHome || path === '/contact') && (
-          <Page id={onHome ? 'contact' : undefined} title="Visit us" layout="contact-page" media={
-            <div className="contact-map-panel">
-              <iframe
-                className="contact-map"
-                title="Map of central Manila"
-                src="https://www.google.com/maps?q=14.590,120.981&z=14&output=embed"
-                loading="lazy"
-              />
-              <a className="contact-map-link" href="https://www.google.com/maps/search/?api=1&query=14.590%2C120.981">Open in Google Maps ↗</a>
-            </div>
-          }>
+          <Page id={onHome ? 'contact' : undefined} title="Visit us" layout="contact-page" media={<ContactMap />}>
             <dl className="opening-hours">
               <dt>Opening hours</dt>
               <dd>Mon–Fri · 7 am–6 pm</dd>

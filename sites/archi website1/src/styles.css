@@ -65,9 +65,9 @@
 @media(min-width:651px){.masthead{padding-block-start:max(calc(208px * var(--desktop-scale, 1)),10.94vw)}.grid-lines{block-size:max(calc(208px * var(--desktop-scale, 1)),10.94vw)}.header-rule{inset-block-start:max(calc(208px * var(--desktop-scale, 1)),10.94vw)}}
 .brand{max-inline-size:none;margin-inline:calc(40px * var(--desktop-scale, 1))}
 @media(max-width:650px){.brand{margin-inline:calc(24px * var(--desktop-scale, 1))}}
-@font-face{font-family:Poppins;src:url('/fonts/poppins-400.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Poppins;src:url('/fonts/poppins-500.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:Poppins;src:url('/fonts/poppins-600.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url('/fonts/poppins-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url('/fonts/poppins-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url('/fonts/poppins-600.woff2') format('woff2');font-weight:600;font-display:swap}
 :root{font-family:Poppins,Arial,sans-serif}
 .studio-label{font-family:Poppins,Arial,sans-serif;font-size:calc(14px * var(--desktop-scale, 1));font-weight:400;line-height:1.1;letter-spacing:.07em}
 .scroll-cue{font-family:Poppins,Arial,sans-serif;padding:calc(8px * var(--desktop-scale, 1)) calc(16px * var(--desktop-scale, 1));line-height:1.5;transition:transform .6s cubic-bezier(.5,.5,0,1),color .6s cubic-bezier(.5,.5,0,1),background-color .6s cubic-bezier(.5,.5,0,1),border-color .6s cubic-bezier(.5,.5,0,1)}

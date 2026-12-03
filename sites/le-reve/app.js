@@ -9,10 +9,10 @@ gsap.registerPlugin(CustomEase, ScrollTrigger);
 const { page, item, legacy } = matchRoute(location.pathname, location.search);
 const main = document.querySelector("main");
 const heroPhotos = [
-  "cover.jpg",
-  "formal.jpg",
-  "portrait.jpg",
-  "white-suit.jpg"
+  "cover.avif",
+  "formal.avif",
+  "portrait.avif",
+  "white-suit.avif"
 ];
 const media = file => `${import.meta.env.BASE_URL}editorial/${file}`;
 const photo = (file, alt = "", priority = false) =>
@@ -57,7 +57,7 @@ function serviceList(count) {
   ).join("");
 }
 
-const craftPhotos = ["fragrance.jpg", "tailoring.jpg", "tulle.jpg"];
+const craftPhotos = ["fragrance.avif", "tailoring.jpg", "tulle.jpg"];
 const craft = `<section class="craft">
   <div class="service-list">
     <div class="craft-heading"><h2>OUR <br>CRAFT</h2><p>We work across the brief, the shoot and the finished page.</p></div>
@@ -80,7 +80,7 @@ function home() {
     <p>FASHION. FRAGRANCE. OBJECTS.</p>
   </section>
   <section class="welcome inset">
-    ${photo("red-study.jpg", "Editorial portrait against a red backdrop")}
+    ${photo("red-study.avif", "Editorial portrait against a red backdrop")}
     <div><h2>IN FOCUS.</h2><div class="welcome-notes"><p>We develop campaigns, lookbooks and visual identities for fashion, fragrance and accessories. The work starts with how the object is made and how it sits in an image.</p></div></div>
   </section>
   ${banner("HERITAGE.")}
@@ -90,8 +90,8 @@ function home() {
     <div class="study-stage">
     ${banner("DECODÉ.")}
     <div class="study-portraits" aria-hidden="true">${[
-      ["outerwear.jpg", "pinstripe.jpg", "formal.jpg"],
-      ["suit.jpg", "fragrance.jpg", "glass.jpg"],
+      ["outerwear.jpg", "pinstripe.jpg", "formal.avif"],
+      ["suit.avif", "fragrance.avif", "glass.jpg"],
       ["layers.jpg", "tulle.jpg", "jewelry.jpg"]
     ].map(files => `<div>${files.map(file => photo(file)).join("")}</div>`).join("")}</div>
     <p>We study how clothes move, where the light falls and which details hold the eye. These photographs bring together different ways of looking at tailoring, fabric and the objects worn alongside them. The same observations guide our work on campaigns and lookbooks.</p>
@@ -115,7 +115,7 @@ function work() {
 function about() {
   const disciplines = [
     ["Campaigns", "Image direction", "pinstripe.jpg", 0],
-    ["Fragrance", "Identity and packaging", "fragrance.jpg", 1],
+    ["Fragrance", "Identity and packaging", "fragrance.avif", 1],
     ["Collections", "Lookbooks and styling", "outerwear.jpg", 3],
     ["Objects", "Editorial photography", "jewelry.jpg", 4]
   ];
@@ -168,16 +168,16 @@ function projectDetail(project, index) {
   const [name, client, image, scope, headline, summary] = project;
   const next = projects[index + 1];
   const galleries = [
-    ["cover.jpg", "pinstripe.jpg", "formal.jpg"],
+    ["cover.avif", "pinstripe.jpg", "formal.avif"],
     ["glass.jpg", "silk.jpg"],
     ["tulle.jpg", "coat.jpg"],
     ["coat.jpg", "pinstripe.jpg"],
-    ["portrait.jpg", "layers.jpg"],
+    ["portrait.avif", "layers.jpg"],
     ["tailoring.jpg", "pinstripe.jpg"],
     ["silk.jpg", "light-study.jpg"],
-    ["pinstripe.jpg", "suit.jpg"],
+    ["pinstripe.jpg", "suit.avif"],
     ["jewelry.jpg", "coat.jpg"],
-    ["formal.jpg", "outerwear.jpg"]
+    ["formal.avif", "outerwear.jpg"]
   ];
   const gallery = galleries[index];
   return `<section class="project-hero">

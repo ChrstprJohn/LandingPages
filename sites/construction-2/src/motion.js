@@ -50,7 +50,7 @@ export function usePageMotion(scope, path) {
       })
     }
     const motion = gsap.matchMedia()
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
+    motion.add('(prefers-reduced-motion: no-preference)', (context) => {
       const split = []
       const words = (element, type) => {
         const text = SplitText.create(element, { type })
@@ -78,16 +78,30 @@ export function usePageMotion(scope, path) {
       }
 
       page.querySelectorAll('[data-reveal], [data-words], [data-copy]').forEach(el => {
-        if (el.hasAttribute('data-words')) {
-          const from = { y: 10, opacity: 0.001 }
-          if (el.closest('.about')) from.filter = 'blur(8px)'
-          revealOnScroll(el, words(el, 'words'), from, 0.4, 0.045)
-        } else if (el.hasAttribute('data-copy')) {
-          revealOnScroll(el, words(el, 'words, chars'), { y: 10, opacity: 0.001 }, 0.4, 0.0017)
-        } else {
+        const heading = el.hasAttribute('data-words')
+        if (!heading && !el.hasAttribute('data-copy')) {
           const from = revealTransforms[el.dataset.reveal] ?? { y: 30, scale: 0.98 }
           revealOnScroll(el, el, { opacity: 0, ...from }, 0.45)
+          return
         }
+
+        gsap.set(el, { opacity: 0 })
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 96%',
+          once: true,
+          onEnter: () => context.add(() => {
+            const from = { y: 10, opacity: 0.001 }
+            if (heading && el.closest('.about')) from.filter = 'blur(8px)'
+            gsap.set(el, { clearProps: 'opacity' })
+            gsap.from(words(el, heading ? 'words' : 'words, chars'), {
+              ...from,
+              duration: 0.4,
+              stagger: heading ? 0.045 : 0.0017,
+              ease: 'power1.out',
+            })
+          }),
+        })
       })
 
       const quotes = page.querySelector('.quote-carousel')

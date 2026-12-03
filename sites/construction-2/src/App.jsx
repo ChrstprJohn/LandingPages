@@ -67,7 +67,7 @@ function Header({ path, light, onTheme }) {
 
 function Hero() {
   return <section className="hero" id="hero">
-    <Image name="hero.jpg" eager className="cover" />
+    <Image name="hero.avif" eager className="cover" />
     <div className="shell hero-shell">
       <div className="hero-content">
         <h1>We Craft Homes Built to Last a Lifetime</h1>
@@ -104,7 +104,7 @@ function About() {
         </dl>
       </div>
     </div>
-    <div className="about-feature"><Image name="about.jpg" alt="Contemporary home beside a reflecting pool" /></div>
+    <div className="about-feature"><Image name="about.avif" alt="Contemporary home beside a reflecting pool" /></div>
     <NumberedItems items={promises} className="promise-grid" />
   </section>
 }
@@ -118,7 +118,7 @@ function Services() {
       </Carousel>
     </section>
     <section className="results">
-      <Image name="stats.jpg" alt="Custom home at dusk" className="cover" />
+      <Image name="stats.avif" alt="Custom home at dusk" className="cover" />
       <div className="results-intro">
         <h2 data-words>Made With Care. Built to Stay.</h2>
         <p data-copy>Good design, clear pricing and a team that listens make for homes that feel right long after move-in.</p>

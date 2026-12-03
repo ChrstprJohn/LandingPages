@@ -8,12 +8,13 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 function samplePath(path, length) {
   const segments = Math.max(1, Math.ceil(length / 6))
-  const points = Array.from({ length: segments + 1 }, (_, index) => path.getPointAtLength(length * index / segments))
+  const points = new Array(segments + 1)
+  const sample = (index) => points[index] ??= path.getPointAtLength(length * index / segments)
   return (progress) => {
     const position = gsap.utils.clamp(0, segments, progress * segments)
     const index = Math.min(segments - 1, Math.floor(position))
-    const from = points[index]
-    const to = points[index + 1]
+    const from = sample(index)
+    const to = sample(index + 1)
     const fraction = position - index
     return [from.x + (to.x - from.x) * fraction, from.y + (to.y - from.y) * fraction]
   }

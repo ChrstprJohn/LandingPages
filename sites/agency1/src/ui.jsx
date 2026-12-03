@@ -113,7 +113,7 @@ export function StudioFilm() {
     }
   }, [])
 
-  return <video className="studio-film" ref={ref} src="/media/studio-film.mp4" poster="/media/studio-poster.png" muted loop playsInline preload="none" aria-hidden="true" />
+  return <video className="studio-film" ref={ref} src="/media/studio-film.mp4" poster="/media/studio-poster.avif" muted loop playsInline preload="none" aria-hidden="true" />
 }
 
 export function WordReveal({ children, className = '', as: Tag = 'span', ...props }) {

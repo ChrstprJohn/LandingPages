@@ -8,7 +8,8 @@ import { useRoute } from './router'
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-const media = (name) => '/media/' + name + '.jpg'
+const optimizedPhotos = new Set(['hero', 'dining-feature', 'classic-room', 'penthouse-suite', 'deluxe-room', 'services-feature'])
+const media = (name) => `/media/${name}.${optimizedPhotos.has(name) ? 'avif' : 'jpg'}`
 const journalPath = (slug) => '/blog-posts/' + slug
 const primaryNavigation = [['Home', '/'], ...navigation]
 

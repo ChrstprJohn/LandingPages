@@ -26,7 +26,7 @@ const projects = [
 // Keep the unfiltered gallery mixed, with drawing studies spread through the lower rows.
 const showcaseProjects=[0,1,2,5,4,3,6,7,9,10,8,11].map(i=>projects[i])
 const featured=[projects[0],projects[1],projects[2],projects[4]]
-const drawing=p=>'/images/'+(p.slug==='courtyard-house'?'courtyard':p.slug)+'-axon-cutout.png'
+const drawing=p=>'/images/'+(p.slug==='courtyard-house'?'courtyard':p.slug)+'-axon-cutout.webp'
 const image=(p)=>`/images/${p.image}.jpg`
 const path=window.location.pathname.replace(/\/$/,'')||'/'
 const project=projects.find(p=>path===`/projects/${p.slug}`)
@@ -66,14 +66,14 @@ const {contextSafe}=useGSAP(()=>{
  gsap.set('.loader-ball',{display:visited?'none':'block'})
  const entrance=gsap.timeline({onComplete:()=>{setEntranceFinished(true);ScrollTrigger.refresh()}})
  if(!visited){
-   entrance.set('.page-content',{visibility:'hidden'}).set(cover,{height:'0vh'})
-   .to(cover,{height:'25vh',duration:.6,delay:.3,ease:referenceEase})
-   .to(cover,{height:'65vh',duration:.6,delay:.01,ease:referenceEase})
-   .to(cover,{height:'100vh',duration:.9,delay:.01,ease:referenceEase})
+   entrance.set('.page-content',{visibility:'hidden'}).set(cover,{yPercent:100})
+   .to(cover,{yPercent:75,duration:.6,delay:.3,ease:referenceEase})
+   .to(cover,{yPercent:35,duration:.6,delay:.01,ease:referenceEase})
+   .to(cover,{yPercent:0,duration:.9,delay:.01,ease:referenceEase})
    .set('.page-content',{visibility:'visible'})
-   .to(wipe.current,{height:0,duration:.9,delay:.1,ease:referenceEase})
+   .to(wipe.current,{yPercent:-100,duration:.9,delay:.1,ease:referenceEase})
    .set(wipe.current,{visibility:'hidden'})
- }else entrance.to(wipe.current,{height:0,duration:1,delay:.1,ease:referenceEase}).set(wipe.current,{visibility:'hidden'})
+ }else entrance.to(wipe.current,{yPercent:-100,duration:1,delay:.1,ease:referenceEase}).set(wipe.current,{visibility:'hidden'})
  if(fullMasthead){
   const intro=gsap.timeline({delay:visited?1:3.42})
   intro.from('.grid-lines span',{scaleY:0,transformOrigin:'top',duration:3,ease:'power1.inOut'},0)

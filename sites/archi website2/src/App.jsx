@@ -13,7 +13,61 @@ const orderedProjects=['vale-house','meridian','birch-lane','croft-end','the-gra
 const nav=[['Home','/'],['About','/about'],['Projects','/projects'],['Articles','/articles'],['Contact','/#contact']];
 const A='/assets/';
 const resolveAsset=src=>assetReplacements[src]||src;
-function Media({media,className='',priority=false}){const video=useRef();useEffect(()=>{if(!media.video||!video.current)return;const el=video.current;const reduce=matchMedia('(prefers-reduced-motion: reduce)');let visible=false;const sync=()=>{if(visible&&!document.hidden&&!reduce.matches)el.play().catch(()=>{});else el.pause();};const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.1});observer.observe(el);document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);return()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);reduce.removeEventListener('change',sync);el.pause();};},[media.video]);return media.video?<video ref={video} className={className} src={media.video} poster={media.poster} muted loop playsInline preload="none" aria-label={media.alt}/>:<img className={className+(media.motionStill?' motion-still':'')} src={resolveAsset(media.src)} alt={media.alt?.startsWith('var(')?'Decode interior':media.alt||'Decode interior'} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>}
+const responsivePhotos = new Map([
+  [36287488, 2400], [30609234, 2400], [17840537, 1920],
+  [6436757, 2400], [8123029, 2400], [6890399, 2400],
+].map(([id, width]) => [`/assets/free/pexels-${id}.jpg`, width]));
+
+function responsiveImageProps(src) {
+  const width = responsivePhotos.get(src);
+  if (!width) return {};
+  return {
+    srcSet: `${src.slice(0, -4)}-960.webp 960w, ${src} ${width}w`,
+    sizes: '100vw',
+  };
+}
+
+function Media({ media, className = '', priority = false }) {
+  const video = useRef();
+  useEffect(() => {
+    if (!media.video || !video.current) return;
+    const el = video.current;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    const sync = () => {
+      if (visible && !document.hidden && !reduce.matches) el.play().catch(() => {});
+      else el.pause();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: .1 });
+    observer.observe(el);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      reduce.removeEventListener('change', sync);
+      el.pause();
+    };
+  }, [media.video]);
+
+  if (media.video) {
+    return <video ref={video} className={className} src={media.video} poster={media.poster} muted loop playsInline preload="none" aria-label={media.alt} />;
+  }
+
+  const src = resolveAsset(media.src);
+  const alt = media.alt?.startsWith('var(') ? 'Decode interior' : media.alt || 'Decode interior';
+  return <img
+    className={className + (media.motionStill ? ' motion-still' : '')}
+    src={src}
+    {...responsiveImageProps(src)}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchPriority={priority ? 'high' : 'auto'}
+  />;
+}
 function Arrow({down=false}){return <span aria-hidden="true" className="arrow">{down?'↓':'↗'}</span>}
 function Header({dark}){
   const dialog=useRef();

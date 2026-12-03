@@ -1,5 +1,5 @@
-@font-face { font-family: Raleway; src: url('/fonts/raleway.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Work Sans'; src: url('/fonts/worksans.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Raleway; src: url('/fonts/raleway.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Work Sans'; src: url('/fonts/worksans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   --paper: #fff;

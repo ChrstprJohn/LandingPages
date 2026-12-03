@@ -160,7 +160,7 @@ function Home() {
   const hero = content.home.Hero
   return <>
     <section className="hero shell">
-      <div className="hero-visual"><Image file="stock/hero-building.jpg" alt="Angular white building facade viewed against the sky" eager /></div>
+      <div className="hero-visual"><Image file="stock/hero-building.avif" alt="Angular white building facade viewed against the sky" eager /></div>
       <h1 className="hero-title"><span>Quality</span><span>Construction</span><span>Solutions <Image file="ui/hero-starburst.svg" eager /></span></h1>
       <div className="hero-action"><Label href="/contact" variant="light-arrow">Book a meeting</Label></div>
       <div className="hero-note"><h2>{hero.text[2]}</h2><p>{hero.text[3]}</p></div>

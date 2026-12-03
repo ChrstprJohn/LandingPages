@@ -15,16 +15,16 @@ All 32 photos are locally hosted under the [Pexels license](https://www.pexels.c
 
 | Local file | Source |
 | --- | --- |
-| `hero.jpg` | [Pexels photo 695193](https://www.pexels.com/photo/spacious-lobby-interior-of-luxury-hotel-695193/) |
-| `classic-room.jpg` | [Pexels photo 34628299](https://www.pexels.com/photo/luxurious-hotel-bedroom-interior-in-doha-34628299/) |
-| `deluxe-room.jpg` | [Pexels photo 20653866](https://www.pexels.com/photo/hotel-room-with-a-bed-20653866/) |
-| `penthouse-suite.jpg` | [Pexels photo 5860693](https://www.pexels.com/photo/photo-of-a-hotel-luxury-room-interior-5860693/) |
+| `hero.avif` | [Pexels photo 695193](https://www.pexels.com/photo/spacious-lobby-interior-of-luxury-hotel-695193/) |
+| `classic-room.avif` | [Pexels photo 34628299](https://www.pexels.com/photo/luxurious-hotel-bedroom-interior-in-doha-34628299/) |
+| `deluxe-room.avif` | [Pexels photo 20653866](https://www.pexels.com/photo/hotel-room-with-a-bed-20653866/) |
+| `penthouse-suite.avif` | [Pexels photo 5860693](https://www.pexels.com/photo/photo-of-a-hotel-luxury-room-interior-5860693/) |
 | `junior-suite.jpg` | [Pexels photo 33636637](https://www.pexels.com/photo/modern-hotel-room-with-king-size-bed-and-artwork-33636637/) |
 | `garden-villa.jpg` | [Pexels photo 14025909](https://www.pexels.com/photo/hotel-room-in-a-tropical-resort-14025909/) |
 | `family-room.jpg` | [Pexels photo 14025022](https://www.pexels.com/photo/interior-design-of-hotel-room-14025022/) |
-| `services-feature.jpg` | [Pexels photo 21629415](https://www.pexels.com/photo/double-bed-with-brown-sheets-21629415/) |
+| `services-feature.avif` | [Pexels photo 21629415](https://www.pexels.com/photo/double-bed-with-brown-sheets-21629415/) |
 | `story.jpg` | [Pexels photo 33857126](https://www.pexels.com/photo/modern-spacious-sunlit-hotel-lobby-33857126/) |
-| `dining-feature.jpg` | [Pexels photo 6127324](https://www.pexels.com/photo/overhead-shot-of-a-gourmet-dish-6127324/) |
+| `dining-feature.avif` | [Pexels photo 6127324](https://www.pexels.com/photo/overhead-shot-of-a-gourmet-dish-6127324/) |
 | `journal-local.jpg` | [Pexels photo 33503179](https://www.pexels.com/photo/charming-outdoor-cafe-in-historic-european-piazza-33503179/) |
 | `journal-food.jpg` | [Pexels photo 6288439](https://www.pexels.com/photo/a-food-and-candle-on-a-table-6288439/) |
 | `journal-travel.jpg` | [Pexels photo 19643203](https://www.pexels.com/photo/sandy-beach-and-ocean-at-dusk-19643203/) |

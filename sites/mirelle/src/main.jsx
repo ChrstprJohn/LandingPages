@@ -22,6 +22,7 @@ const hideFromTop = 'inset(100% 0% 0% 0%)'
 const hideFromBottom = 'inset(0% 0% 100% 0%)'
 const media = `${import.meta.env.BASE_URL}media/`
 const selectedWorks = projects.slice(0, 7)
+const compactCover = (file) => `${media}${file.replace(/\.webp$/, '-768.webp')}`
 const links = [
   ['Home', '/'],
   ['About', '/about'],
@@ -63,7 +64,7 @@ function OpeningSequence() {
       <div className="opening-panel absolute inset-0" />
       <div className="opening-card relative">
         {[0, 2, 5, 1].map(index => (
-          <img key={index} src={`${media}${projects[index].cover.file}`} alt="" />
+          <img key={index} src={index === 0 ? `${media}${projects[index].cover.file}` : compactCover(projects[index].cover.file)} alt="" />
         ))}
       </div>
     </div>
@@ -316,7 +317,14 @@ function Gallery() {
       {selectedWorks.map(({ slug, title, cover }, index) => (
         <figure className="gallery-frame absolute" key={slug} data-visible={index === 0 ? '' : undefined}>
           <a href={`/works/${slug}`} aria-current={index === active ? 'true' : undefined} draggable="false">
-            <img src={`${media}${cover.file}`} alt={cover.alt || title} draggable="false" fetchPriority={index === 0 ? 'high' : 'auto'} />
+            <img
+              src={`${media}${cover.file}`}
+              srcSet={index > 0 ? `${compactCover(cover.file)} 768w, ${media}${cover.file} 1500w` : undefined}
+              sizes={index > 0 ? '43.75dvh' : undefined}
+              alt={cover.alt || title}
+              draggable="false"
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+            />
           </a>
         </figure>
       ))}

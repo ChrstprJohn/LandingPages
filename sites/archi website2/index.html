@@ -1,1 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="description" content="Decode — spaces that feel personal, look timeless, and work for the people inside them."/><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Decode — Interior Design</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="description" content="Decode — spaces that feel personal, look timeless, and work for the people inside them."/><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Decode — Interior Design</title>
+<script>
+  if (location.pathname === '/') {
+    const hero = document.createElement('link');
+    hero.rel = 'preload';
+    hero.as = 'image';
+    hero.type = 'image/avif';
+    hero.fetchPriority = 'high';
+    hero.href = '/assets/free/pexels-10780943.avif';
+    document.head.append(hero);
+  }
+</script>
+</head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
