@@ -1,0 +1,1435 @@
+{
+  "assets": [
+    {
+      "path": "/media/stock/13203185.webp",
+      "small": "/media/stock/13203185-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1240,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Landscape of a Home Garden with Swimming Pool",
+      "source": "https://www.pexels.com/photo/landscape-of-a-home-garden-with-swimming-pool-13203185/",
+      "sections": [
+        "Details Section",
+        "Gallery Section"
+      ],
+      "routes": [
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "listings__palm-heights-bondi-beach",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/13752348.webp",
+      "small": "/media/stock/13752348-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1133
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Exterior of a Modern Villa",
+      "source": "https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/",
+      "sections": [
+        "Gallery Section",
+        "Hero Section",
+        "Shared call to action",
+        "Story Section"
+      ],
+      "routes": [
+        "404",
+        "about",
+        "agent",
+        "agent__daniel-wong",
+        "agent__david-carter",
+        "agent__emily-carter",
+        "agent__jason-lee",
+        "agent__michael-roberts",
+        "agent__renaldo-t-garcia",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "contact",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/15409440.webp",
+      "small": "/media/stock/15409440-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        955
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Exterior of Residential Homes",
+      "source": "https://www.pexels.com/photo/exterior-of-residential-homes-15409440/",
+      "sections": [
+        "Desktop",
+        "Details Section",
+        "Gallery Section",
+        "Hero Section",
+        "Phone",
+        "Tablet"
+      ],
+      "routes": [
+        "404",
+        "about",
+        "agent",
+        "agent__daniel-wong",
+        "agent__david-carter",
+        "agent__emily-carter",
+        "agent__jason-lee",
+        "agent__michael-roberts",
+        "agent__renaldo-t-garcia",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "contact",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/20702842.webp",
+      "small": "/media/stock/20702842-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1275
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Photo of the Exterior of a Modern House with a Swimming Pool",
+      "source": "https://www.pexels.com/photo/photo-of-the-exterior-of-a-modern-house-with-a-swimming-pool-20702842/",
+      "sections": [
+        "About Section",
+        "Details Section",
+        "Gallery Section"
+      ],
+      "routes": [
+        "about",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "listings__palm-heights-bondi-beach"
+      ]
+    },
+    {
+      "path": "/media/stock/27467317.webp",
+      "small": "/media/stock/27467317-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1275
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "A large apartment building with balconies and windows",
+      "source": "https://www.pexels.com/photo/a-large-apartment-building-with-balconies-and-windows-27467317/",
+      "sections": [
+        "Details Section",
+        "Gallery Section",
+        "Hero Section",
+        "Listing Section",
+        "Listings Section"
+      ],
+      "routes": [
+        "blogs",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/28054849.webp",
+      "small": "/media/stock/28054849-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1134
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "A luxury villa with a swimming pool at dusk",
+      "source": "https://www.pexels.com/photo/a-luxury-villa-with-a-swimming-pool-at-dusk-28054849/",
+      "sections": [
+        "Desktop",
+        "Gallery Section",
+        "Hero Section",
+        "Phone",
+        "Tablet"
+      ],
+      "routes": [
+        "404",
+        "about",
+        "agent",
+        "agent__daniel-wong",
+        "agent__david-carter",
+        "agent__emily-carter",
+        "agent__jason-lee",
+        "agent__michael-roberts",
+        "agent__renaldo-t-garcia",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "contact",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/28586202.webp",
+      "small": "/media/stock/28586202-small.webp",
+      "smallWidth": 633,
+      "dimensions": [
+        1033,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Luxury Home with Glass Facade and Pool",
+      "source": "https://www.pexels.com/photo/modern-luxury-home-with-glass-facade-and-pool-28586202/",
+      "sections": [
+        "Desktop",
+        "Details Section",
+        "Gallery Section",
+        "Phone",
+        "Tablet"
+      ],
+      "routes": [
+        "404",
+        "about",
+        "agent",
+        "agent__daniel-wong",
+        "agent__david-carter",
+        "agent__emily-carter",
+        "agent__jason-lee",
+        "agent__michael-roberts",
+        "agent__renaldo-t-garcia",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "contact",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/30004315.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Professional Headshot of Smiling Businessman",
+      "source": "https://www.pexels.com/photo/professional-headshot-of-smiling-businessman-30004315/",
+      "sections": [
+        "Details Section",
+        "Testimonial Section"
+      ],
+      "routes": [
+        "home",
+        "listings__palm-heights-bondi-beach"
+      ]
+    },
+    {
+      "path": "/media/stock/30649599.webp",
+      "small": "/media/stock/30649599-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1275
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Charming American Suburban House with Garden",
+      "source": "https://www.pexels.com/photo/charming-american-suburban-house-with-garden-30649599/",
+      "sections": [
+        "Hero Section > Image"
+      ],
+      "routes": [
+        "home"
+      ]
+    },
+    {
+      "path": "/media/stock/30781823.webp",
+      "small": "/media/stock/30781823-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1133
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Luxury Villa with Pool Exterior at Twilight",
+      "source": "https://www.pexels.com/photo/modern-luxury-villa-with-pool-exterior-at-twilight-30781823/",
+      "sections": [
+        "Blog Section",
+        "Blogs Section",
+        "Details Section",
+        "Gallery Section",
+        "Hero Section",
+        "Listing Section",
+        "Listings Section",
+        "Our Mission & Vission Section"
+      ],
+      "routes": [
+        "about",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/31656156.webp",
+      "small": "/media/stock/31656156-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1133
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Urban Apartment Building Exterior",
+      "source": "https://www.pexels.com/photo/modern-urban-apartment-building-exterior-31656156/",
+      "sections": [
+        "Gallery Section",
+        "Hero Section"
+      ],
+      "routes": [
+        "home",
+        "listings"
+      ]
+    },
+    {
+      "path": "/media/stock/31656175.webp",
+      "small": "/media/stock/31656175-small.webp",
+      "smallWidth": 633,
+      "dimensions": [
+        1033,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Urban Apartment Building Exterior View",
+      "source": "https://www.pexels.com/photo/modern-urban-apartment-building-exterior-view-31656175/",
+      "sections": [
+        "Details Section",
+        "Gallery Section"
+      ],
+      "routes": [
+        "blogs__the-rise-of-coastal-properties",
+        "listings__the-horizon-chatswood-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/31880869.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Professional Portrait of a Businessman in Suit",
+      "source": "https://www.pexels.com/photo/professional-portrait-of-a-businessman-in-suit-31880869/",
+      "sections": [
+        "Agent Section",
+        "Hero Section",
+        "Listing contact"
+      ],
+      "routes": [
+        "about",
+        "agent",
+        "agent__daniel-wong",
+        "home",
+        "listings__greenview-estate-parramatta-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/31912301.webp",
+      "small": "/media/stock/31912301-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1133
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Suburban House with Neat Landscaping",
+      "source": "https://www.pexels.com/photo/modern-suburban-house-with-neat-landscaping-31912301/",
+      "sections": [
+        "Blog Section",
+        "Blogs Section",
+        "Details Section",
+        "Gallery Section",
+        "Hero Section"
+      ],
+      "routes": [
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "home",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__the-horizon-chatswood-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/32064778.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Professional Headshot of Businessman in Suit",
+      "source": "https://www.pexels.com/photo/professional-headshot-of-businessman-in-suit-32064778/",
+      "sections": [
+        "Hero Section",
+        "Listing contact"
+      ],
+      "routes": [
+        "agent",
+        "agent__michael-roberts",
+        "listings__oakview-towers-ryde-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/33976202.webp",
+      "small": "/media/stock/33976202-small.webp",
+      "smallWidth": 712,
+      "dimensions": [
+        1162,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Suburban House with Pool and Garden",
+      "source": "https://www.pexels.com/photo/modern-suburban-house-with-pool-and-garden-33976202/",
+      "sections": [
+        "Details Section",
+        "Hero Section",
+        "Listings Section"
+      ],
+      "routes": [
+        "blogs",
+        "blogs__the-rise-of-coastal-properties",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/34880778.webp",
+      "small": "/media/stock/34880778-small.webp",
+      "smallWidth": 633,
+      "dimensions": [
+        1033,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Minimalist House Facade in Jakarta",
+      "source": "https://www.pexels.com/photo/modern-minimalist-house-facade-in-jakarta-34880778/",
+      "sections": [
+        "Blogs Section",
+        "Desktop",
+        "Details Section",
+        "Gallery Section",
+        "Hero Section",
+        "Phone",
+        "Tablet"
+      ],
+      "routes": [
+        "404",
+        "about",
+        "agent",
+        "agent__daniel-wong",
+        "agent__david-carter",
+        "agent__emily-carter",
+        "agent__jason-lee",
+        "agent__michael-roberts",
+        "agent__renaldo-t-garcia",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "contact",
+        "home",
+        "listings",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/36829074.webp",
+      "small": "/media/stock/36829074-small.webp",
+      "smallWidth": 634,
+      "dimensions": [
+        1035,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Symmetrical Facade of Modern Apartment Building",
+      "source": "https://www.pexels.com/photo/symmetrical-facade-of-modern-apartment-building-36829074/",
+      "sections": [
+        "Gallery Section"
+      ],
+      "routes": [
+        "home"
+      ]
+    },
+    {
+      "path": "/media/stock/37152301.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        872,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Urban Apartment Building Facade",
+      "source": "https://www.pexels.com/photo/modern-urban-apartment-building-facade-37152301/",
+      "sections": [
+        "Gallery Section"
+      ],
+      "routes": [
+        "home"
+      ]
+    },
+    {
+      "path": "/media/stock/37265274.webp",
+      "small": "/media/stock/37265274-small.webp",
+      "smallWidth": 633,
+      "dimensions": [
+        1033,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Suburban Houses with Blue Sky",
+      "source": "https://www.pexels.com/photo/modern-suburban-houses-with-blue-sky-37265274/",
+      "sections": [
+        "Details Section",
+        "Gallery Section"
+      ],
+      "routes": [
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__the-horizon-chatswood-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/37503936.webp",
+      "small": "/media/stock/37503936-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1240,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Architectural Apartment Building Exterior",
+      "source": "https://www.pexels.com/photo/modern-architectural-apartment-building-exterior-37503936/",
+      "sections": [
+        "Gallery Section"
+      ],
+      "routes": [
+        "listings",
+        "listings__oakview-towers-ryde-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/38889914.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Professional Portrait of a Man in Business Attire",
+      "source": "https://www.pexels.com/photo/professional-portrait-of-a-man-in-business-attire-38889914/",
+      "sections": [
+        "Details Section",
+        "Hero Section",
+        "Listing contact"
+      ],
+      "routes": [
+        "agent",
+        "agent__jason-lee",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/38889919.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Business Professional in Formal Attire Portrait",
+      "source": "https://www.pexels.com/photo/business-professional-in-formal-attire-portrait-38889919/",
+      "sections": [
+        "Details Section",
+        "Listing contact",
+        "Testimonial Section"
+      ],
+      "routes": [
+        "home",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__the-horizon-chatswood-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/3931131.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Man Wearing White Hard Hat",
+      "source": "https://www.pexels.com/photo/man-wearing-white-hard-hat-3931131/",
+      "sections": [
+        "Agent Section",
+        "Hero Section"
+      ],
+      "routes": [
+        "about",
+        "agent",
+        "agent__david-carter",
+        "home"
+      ]
+    },
+    {
+      "path": "/media/stock/39974539.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Professional Business Portrait of a Man in Suit",
+      "source": "https://www.pexels.com/photo/professional-business-portrait-of-a-man-in-suit-39974539/",
+      "sections": [
+        "Details Section",
+        "Testimonial Section"
+      ],
+      "routes": [
+        "home",
+        "listings__oakview-towers-ryde-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/4066865.webp",
+      "small": "/media/stock/4066865-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        955
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern villa with swimming pool in green forest",
+      "source": "https://www.pexels.com/photo/modern-villa-with-swimming-pool-in-green-forest-4066865/",
+      "sections": [
+        "Gallery Section",
+        "Hero Section"
+      ],
+      "routes": [
+        "404",
+        "listings__skyline-north-sydney-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/40807982.webp",
+      "small": "/media/stock/40807982-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1240,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Modern Luxury Home with Pool in Sunny Setting",
+      "source": "https://www.pexels.com/photo/modern-luxury-home-with-pool-in-sunny-setting-40807982/",
+      "sections": [
+        "Details Section",
+        "Gallery Section",
+        "Our Mission & Vission Section"
+      ],
+      "routes": [
+        "about",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/40808027.webp",
+      "small": "/media/stock/40808027-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        956
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Luxurious Modern House with Pool and Patio",
+      "source": "https://www.pexels.com/photo/luxurious-modern-house-with-pool-and-patio-40808027/",
+      "sections": [
+        "Blog Section",
+        "Blogs Section",
+        "Details Section",
+        "Gallery Section",
+        "Hero Section",
+        "Listing Section",
+        "Listings Section"
+      ],
+      "routes": [
+        "about",
+        "blogs",
+        "blogs__apartment-living-the-urban-lifestyle-revolution",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "blogs__the-future-of-smart-homes-in-real-estate",
+        "blogs__the-rise-of-coastal-properties",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "blogs__why-location-still-defines-property-value",
+        "home",
+        "listings",
+        "listings__oakview-towers-ryde-nsw",
+        "listings__palm-heights-bondi-beach",
+        "listings__skyline-north-sydney-nsw",
+        "listings__the-horizon-chatswood-nsw",
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/5074718.webp",
+      "small": "/media/stock/5074718-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1133
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Facade of contemporary apartment complex with glass balconies",
+      "source": "https://www.pexels.com/photo/facade-of-contemporary-apartment-complex-with-glass-balconies-5074718/",
+      "sections": [
+        "Gallery Section"
+      ],
+      "routes": [
+        "home"
+      ]
+    },
+    {
+      "path": "/media/stock/6416108.webp",
+      "small": "/media/stock/6416108-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1133
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Aerial residential houses in modern suburb area",
+      "source": "https://www.pexels.com/photo/aerial-residential-houses-in-modern-suburb-area-6416108/",
+      "sections": [
+        "Gallery Section"
+      ],
+      "routes": [
+        "listings__urban-quarter-zetland-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/7045701.webp",
+      "small": "/media/stock/7045701-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1134
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Exterior of classic residential house with green yard",
+      "source": "https://www.pexels.com/photo/exterior-of-classic-residential-house-with-green-yard-7045701/",
+      "sections": [
+        "Details Section",
+        "Gallery Section",
+        "Hero Section"
+      ],
+      "routes": [
+        "about",
+        "blogs__what-makes-a-neighborhood-truly-great",
+        "listings__skyline-north-sydney-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/8082311.webp",
+      "small": "/media/stock/8082311-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1134
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Hallway to a Living Room with White Sofa Chairs Near Glass Window",
+      "source": "https://www.pexels.com/photo/hallway-to-a-living-room-with-white-sofa-chairs-near-glass-window-8082311/",
+      "sections": [
+        "Contact Section"
+      ],
+      "routes": [
+        "contact"
+      ]
+    },
+    {
+      "path": "/media/stock/8266706.webp",
+      "small": "/media/stock/8266706-small.webp",
+      "smallWidth": 633,
+      "dimensions": [
+        1033,
+        1550
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "A White House with Glass Windows",
+      "source": "https://www.pexels.com/photo/a-white-house-with-glass-windows-8266706/",
+      "sections": [
+        "Details Section",
+        "Gallery Section",
+        "Hero Section"
+      ],
+      "routes": [
+        "about",
+        "blogs__sustainable-living-the-new-modern-luxury",
+        "listings__greenview-estate-parramatta-nsw",
+        "listings__the-horizon-chatswood-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/8486908.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Close Up Photo of an Engineer in Yellow Hardhat",
+      "source": "https://www.pexels.com/photo/close-up-photo-of-an-engineer-in-yellow-hardhat-8486908/",
+      "sections": [
+        "Hero Section",
+        "Listing contact"
+      ],
+      "routes": [
+        "agent",
+        "agent__renaldo-t-garcia",
+        "listings__palm-heights-bondi-beach"
+      ]
+    },
+    {
+      "path": "/media/stock/8487789.webp",
+      "small": null,
+      "smallWidth": null,
+      "dimensions": [
+        720,
+        720
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "illustrative stock portrait",
+      "title": "Woman Engineer Holding Hardhat",
+      "source": "https://www.pexels.com/photo/woman-engineer-holding-hardhat-8487789/",
+      "sections": [
+        "Agent Section",
+        "Details Section",
+        "Hero Section",
+        "Listing contact"
+      ],
+      "routes": [
+        "about",
+        "agent",
+        "agent__emily-carter",
+        "home",
+        "listings__skyline-north-sydney-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/8592581.webp",
+      "small": "/media/stock/8592581-small.webp",
+      "smallWidth": 760,
+      "dimensions": [
+        1700,
+        1152
+      ],
+      "license": "https://www.pexels.com/license/",
+      "type": "property photograph",
+      "title": "Exterior of an Apartment Building in City",
+      "source": "https://www.pexels.com/photo/exterior-of-an-apartment-building-in-city-8592581/",
+      "sections": [
+        "Gallery Section"
+      ],
+      "routes": [
+        "listings__oakview-towers-ryde-nsw"
+      ]
+    },
+    {
+      "path": "/media/stock/house-aerial.mp4",
+      "poster": "/media/stock/house-aerial-poster.jpg",
+      "source": "https://mixkit.co/free-stock-video/drone-hovering-in-front-of-a-house-1303/",
+      "license": "https://mixkit.co/license/#videoFree",
+      "type": "stock video",
+      "title": "Drone hovering in front of a house",
+      "sections": [
+        "Hero Section > Image"
+      ],
+      "routes": [
+        "home"
+      ]
+    }
+  ],
+  "retainedBrandAndType": {
+    "05KsVHGDmqXSBXM4yRZ65P8i0s.woff2": {
+      "path": "/media/05KsVHGDmqXSBXM4yRZ65P8i0s.woff2",
+      "type": "typeface"
+    },
+    "0E7IMbDzcGABpBwwqNEt60wU0w.woff2": {
+      "path": "/media/0E7IMbDzcGABpBwwqNEt60wU0w.woff2",
+      "type": "typeface"
+    },
+    "1K3W8DizY3v4emK8Mb08YHxTbs.woff2": {
+      "path": "/media/1K3W8DizY3v4emK8Mb08YHxTbs.woff2",
+      "type": "typeface"
+    },
+    "1PxPjZ2cFjPjls2ZKyGRdVQ76c.svg": {
+      "path": "/media/1PxPjZ2cFjPjls2ZKyGRdVQ76c.svg",
+      "type": "brand mark or icon"
+    },
+    "2A4Xx7CngadFGlVV4xrO06OBHY.woff2": {
+      "path": "/media/2A4Xx7CngadFGlVV4xrO06OBHY.woff2",
+      "type": "typeface"
+    },
+    "3ZmXbBKToJifDV9gwcifVd1tEY.woff2": {
+      "path": "/media/3ZmXbBKToJifDV9gwcifVd1tEY.woff2",
+      "type": "typeface"
+    },
+    "43sJ6MfOPh1LCJt46OvyDuSbA6o.woff2": {
+      "path": "/media/43sJ6MfOPh1LCJt46OvyDuSbA6o.woff2",
+      "type": "typeface"
+    },
+    "4RAEQdEOrcnDkhHiiCbJOw92Lk.woff2": {
+      "path": "/media/4RAEQdEOrcnDkhHiiCbJOw92Lk.woff2",
+      "type": "typeface"
+    },
+    "54Jft7PuNt8R4cEU1wQF69f1Mzo.png": {
+      "path": "/media/54Jft7PuNt8R4cEU1wQF69f1Mzo.png",
+      "type": "favicon or app icon"
+    },
+    "5A3Ce6C9YYmCjpQx9M4inSaKU.woff2": {
+      "path": "/media/5A3Ce6C9YYmCjpQx9M4inSaKU.woff2",
+      "type": "typeface"
+    },
+    "5EFj3243WR1bFzzHJfi1c4pY9bM.png": {
+      "path": "/media/5EFj3243WR1bFzzHJfi1c4pY9bM.png",
+      "type": "favicon or app icon"
+    },
+    "5HcVoGak8k5agFJSaKa4floXVu0.woff2": {
+      "path": "/media/5HcVoGak8k5agFJSaKa4floXVu0.woff2",
+      "type": "typeface"
+    },
+    "5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2": {
+      "path": "/media/5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2",
+      "type": "typeface"
+    },
+    "6FI2EneKzM3qBy5foOZXey7coCA.woff2": {
+      "path": "/media/6FI2EneKzM3qBy5foOZXey7coCA.woff2",
+      "type": "typeface"
+    },
+    "6mJuEAguuIuMog10gGvH5d3cl8.woff2": {
+      "path": "/media/6mJuEAguuIuMog10gGvH5d3cl8.woff2",
+      "type": "typeface"
+    },
+    "867QObYax8ANsfX4TGEVU9YiCM.woff2": {
+      "path": "/media/867QObYax8ANsfX4TGEVU9YiCM.woff2",
+      "type": "typeface"
+    },
+    "A0Wcc7NgXMjUuFdquHDrIZpzZw0.woff2": {
+      "path": "/media/A0Wcc7NgXMjUuFdquHDrIZpzZw0.woff2",
+      "type": "typeface"
+    },
+    "b3hSHAG0qypSSeuNfKGFmwOxrfQ.svg": {
+      "path": "/media/b3hSHAG0qypSSeuNfKGFmwOxrfQ.svg",
+      "type": "brand mark or icon"
+    },
+    "B5OX1PNiI9DWmjLzDIRM8INSk.svg": {
+      "path": "/media/B5OX1PNiI9DWmjLzDIRM8INSk.svg",
+      "type": "brand mark or icon"
+    },
+    "b6Y37FthZeALduNqHicBT6FutY.woff2": {
+      "path": "/media/b6Y37FthZeALduNqHicBT6FutY.woff2",
+      "type": "typeface"
+    },
+    "b8ezwLrN7h2AUoPEENcsTMVJ0.woff2": {
+      "path": "/media/b8ezwLrN7h2AUoPEENcsTMVJ0.woff2",
+      "type": "typeface"
+    },
+    "Bo5CNzBv77CafbxOtKIkpw9egw.woff2": {
+      "path": "/media/Bo5CNzBv77CafbxOtKIkpw9egw.woff2",
+      "type": "typeface"
+    },
+    "bp1sMnNthOPCnQjaQGCvocD7Jg.svg": {
+      "path": "/media/bp1sMnNthOPCnQjaQGCvocD7Jg.svg",
+      "type": "brand mark or icon"
+    },
+    "cdAe8hgZ1cMyLu9g005pAW3xMo.woff2": {
+      "path": "/media/cdAe8hgZ1cMyLu9g005pAW3xMo.woff2",
+      "type": "typeface"
+    },
+    "CfMzU8w2e7tHgF4T4rATMPuWosA.woff2": {
+      "path": "/media/CfMzU8w2e7tHgF4T4rATMPuWosA.woff2",
+      "type": "typeface"
+    },
+    "cRJyLNuTJR5jbyKzGi33wU9cqIQ.woff2": {
+      "path": "/media/cRJyLNuTJR5jbyKzGi33wU9cqIQ.woff2",
+      "type": "typeface"
+    },
+    "cugnVhSraaRyANCaUtI5FV17wk.woff2": {
+      "path": "/media/cugnVhSraaRyANCaUtI5FV17wk.woff2",
+      "type": "typeface"
+    },
+    "DOfvtmE1UplCq161m6Hj8CSQYg.woff2": {
+      "path": "/media/DOfvtmE1UplCq161m6Hj8CSQYg.woff2",
+      "type": "typeface"
+    },
+    "DolVirEGb34pEXEp8t8FQBSK4.woff2": {
+      "path": "/media/DolVirEGb34pEXEp8t8FQBSK4.woff2",
+      "type": "typeface"
+    },
+    "DpPBYI0sL4fYLgAkX8KXOPVt7c.woff2": {
+      "path": "/media/DpPBYI0sL4fYLgAkX8KXOPVt7c.woff2",
+      "type": "typeface"
+    },
+    "efTfQcBJ53kM2pB1hezSZ3RDUFs.woff2": {
+      "path": "/media/efTfQcBJ53kM2pB1hezSZ3RDUFs.woff2",
+      "type": "typeface"
+    },
+    "EOr0mi4hNtlgWNn9if640EZzXCo.woff2": {
+      "path": "/media/EOr0mi4hNtlgWNn9if640EZzXCo.woff2",
+      "type": "typeface"
+    },
+    "FNfhX3dt4ChuLJq2PwdlxHO7PU.woff2": {
+      "path": "/media/FNfhX3dt4ChuLJq2PwdlxHO7PU.woff2",
+      "type": "typeface"
+    },
+    "fuyXZpVvOjq8NesCOfgirHCWyg.woff2": {
+      "path": "/media/fuyXZpVvOjq8NesCOfgirHCWyg.woff2",
+      "type": "typeface"
+    },
+    "gcnfba68tfm7qAyrWRCf9r34jg.woff2": {
+      "path": "/media/gcnfba68tfm7qAyrWRCf9r34jg.woff2",
+      "type": "typeface"
+    },
+    "GHv4WOsNUHkbpTwQv5CjOPTSU.svg": {
+      "path": "/media/GHv4WOsNUHkbpTwQv5CjOPTSU.svg",
+      "type": "brand mark or icon"
+    },
+    "GIryZETIX4IFypco5pYZONKhJIo.woff2": {
+      "path": "/media/GIryZETIX4IFypco5pYZONKhJIo.woff2",
+      "type": "typeface"
+    },
+    "GOjpQtNubfk4MHmZy7VqemiT3g.svg": {
+      "path": "/media/GOjpQtNubfk4MHmZy7VqemiT3g.svg",
+      "type": "brand mark or icon"
+    },
+    "gQhNpS3tN86g8RcVKYUUaKt2oMQ.woff2": {
+      "path": "/media/gQhNpS3tN86g8RcVKYUUaKt2oMQ.woff2",
+      "type": "typeface"
+    },
+    "GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2": {
+      "path": "/media/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2",
+      "type": "typeface"
+    },
+    "H89BbHkbHDzlxZzxi8uPzTsp90.woff2": {
+      "path": "/media/H89BbHkbHDzlxZzxi8uPzTsp90.woff2",
+      "type": "typeface"
+    },
+    "hyOgCu0Xnghbimh0pE8QTvtt2AU.woff2": {
+      "path": "/media/hyOgCu0Xnghbimh0pE8QTvtt2AU.woff2",
+      "type": "typeface"
+    },
+    "ia3uin3hQWqDrVloC1zEtYHWw.woff2": {
+      "path": "/media/ia3uin3hQWqDrVloC1zEtYHWw.woff2",
+      "type": "typeface"
+    },
+    "JEXmejW8mXOYMtt0hyRg811kHac.woff2": {
+      "path": "/media/JEXmejW8mXOYMtt0hyRg811kHac.woff2",
+      "type": "typeface"
+    },
+    "JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2": {
+      "path": "/media/JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2",
+      "type": "typeface"
+    },
+    "khkJkwSL66WFg8SX6Wa726c.woff2": {
+      "path": "/media/khkJkwSL66WFg8SX6Wa726c.woff2",
+      "type": "typeface"
+    },
+    "ky8ovPukK4dJ1Pxq74qGhOqCYI.woff2": {
+      "path": "/media/ky8ovPukK4dJ1Pxq74qGhOqCYI.woff2",
+      "type": "typeface"
+    },
+    "lEJLP4R0yuCaMCjSXYHtJw72M.woff2": {
+      "path": "/media/lEJLP4R0yuCaMCjSXYHtJw72M.woff2",
+      "type": "typeface"
+    },
+    "mkY5Sgyq51ik0AMrSBwhm9DJg.woff2": {
+      "path": "/media/mkY5Sgyq51ik0AMrSBwhm9DJg.woff2",
+      "type": "typeface"
+    },
+    "mvNEIBLyHbscgHtwfsByjXUz3XY.woff2": {
+      "path": "/media/mvNEIBLyHbscgHtwfsByjXUz3XY.woff2",
+      "type": "typeface"
+    },
+    "NeGmSOXrPBfEFIy5YZeHq17LEDA.woff2": {
+      "path": "/media/NeGmSOXrPBfEFIy5YZeHq17LEDA.woff2",
+      "type": "typeface"
+    },
+    "NHHeAKJVP0ZWHk5YZnQQChIsBM.woff2": {
+      "path": "/media/NHHeAKJVP0ZWHk5YZnQQChIsBM.woff2",
+      "type": "typeface"
+    },
+    "NTJ0nQgIF0gcDelS14zQ9NR9Q.woff2": {
+      "path": "/media/NTJ0nQgIF0gcDelS14zQ9NR9Q.woff2",
+      "type": "typeface"
+    },
+    "OLpelflfvMXEbLftdnPzfamXQ.svg": {
+      "path": "/media/OLpelflfvMXEbLftdnPzfamXQ.svg",
+      "type": "brand mark or icon"
+    },
+    "otTaNuNpVK4RbdlT7zDDdKvQBA.woff2": {
+      "path": "/media/otTaNuNpVK4RbdlT7zDDdKvQBA.woff2",
+      "type": "typeface"
+    },
+    "oYaAX5himiTPYuN8vLWnqBbfD2s.woff2": {
+      "path": "/media/oYaAX5himiTPYuN8vLWnqBbfD2s.woff2",
+      "type": "typeface"
+    },
+    "Oyn2ZbENFdnW7mt2Lzjk1h9Zb9k.woff2": {
+      "path": "/media/Oyn2ZbENFdnW7mt2Lzjk1h9Zb9k.woff2",
+      "type": "typeface"
+    },
+    "OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2": {
+      "path": "/media/OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2",
+      "type": "typeface"
+    },
+    "P2Bw01CtL0b9wqygO0sSVogWbo.woff2": {
+      "path": "/media/P2Bw01CtL0b9wqygO0sSVogWbo.woff2",
+      "type": "typeface"
+    },
+    "pKRFNWFoZl77qYCAIp84lN1h944.woff2": {
+      "path": "/media/pKRFNWFoZl77qYCAIp84lN1h944.woff2",
+      "type": "typeface"
+    },
+    "QrcNhgEPfRl0LS8qz5Ln8olanl8.woff2": {
+      "path": "/media/QrcNhgEPfRl0LS8qz5Ln8olanl8.woff2",
+      "type": "typeface"
+    },
+    "Qx95Xyt0Ka3SGhinnbXIGpEIyP4.woff2": {
+      "path": "/media/Qx95Xyt0Ka3SGhinnbXIGpEIyP4.woff2",
+      "type": "typeface"
+    },
+    "rZ5DdENNqIdFTIyQQiP5isO7M.woff2": {
+      "path": "/media/rZ5DdENNqIdFTIyQQiP5isO7M.woff2",
+      "type": "typeface"
+    },
+    "syRNPWzAMIrcJ3wIlPIP43KjQs.woff2": {
+      "path": "/media/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2",
+      "type": "typeface"
+    },
+    "tKtBcDnBMevsEEJKdNGhhkLzYo.woff2": {
+      "path": "/media/tKtBcDnBMevsEEJKdNGhhkLzYo.woff2",
+      "type": "typeface"
+    },
+    "TrvJGBeTt9A4OvG1mqhjudmHeaU.svg": {
+      "path": "/media/TrvJGBeTt9A4OvG1mqhjudmHeaU.svg",
+      "type": "brand mark or icon"
+    },
+    "tUSCtfYVM1I1IchuyCwz9gDdQ.woff2": {
+      "path": "/media/tUSCtfYVM1I1IchuyCwz9gDdQ.woff2",
+      "type": "typeface"
+    },
+    "u6gJwDuwB143kpNK1T1MDKDWkMc.woff2": {
+      "path": "/media/u6gJwDuwB143kpNK1T1MDKDWkMc.woff2",
+      "type": "typeface"
+    },
+    "UjlFhCnUjxhNfep4oYBPqnEssyo.woff2": {
+      "path": "/media/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2",
+      "type": "typeface"
+    },
+    "uy9s0iWuxiNnVt8EpTI3gzohpwo.woff2": {
+      "path": "/media/uy9s0iWuxiNnVt8EpTI3gzohpwo.woff2",
+      "type": "typeface"
+    },
+    "VgYFWiwsAC5OYxAycRXXvhze58.woff2": {
+      "path": "/media/VgYFWiwsAC5OYxAycRXXvhze58.woff2",
+      "type": "typeface"
+    },
+    "vvNSqIj42qeQ2bvCRBIWKHscrc.woff2": {
+      "path": "/media/vvNSqIj42qeQ2bvCRBIWKHscrc.woff2",
+      "type": "typeface"
+    },
+    "vxBnBhH8768IFAXAb4Qf6wQHKs.woff2": {
+      "path": "/media/vxBnBhH8768IFAXAb4Qf6wQHKs.woff2",
+      "type": "typeface"
+    },
+    "W1YH2yIhpps0kyIWgRhVZeMpuhg.png": {
+      "path": "/media/W1YH2yIhpps0kyIWgRhVZeMpuhg.png",
+      "type": "favicon or app icon"
+    },
+    "wccHG0r4gBDAIRhfHiOlq6oEkqw.woff2": {
+      "path": "/media/wccHG0r4gBDAIRhfHiOlq6oEkqw.woff2",
+      "type": "typeface"
+    },
+    "WZ367JPwf9bRW6LdTHN8rXgSjw.woff2": {
+      "path": "/media/WZ367JPwf9bRW6LdTHN8rXgSjw.woff2",
+      "type": "typeface"
+    },
+    "X5hj6qzcHUYv7h1390c8Rhm6550.woff2": {
+      "path": "/media/X5hj6qzcHUYv7h1390c8Rhm6550.woff2",
+      "type": "typeface"
+    },
+    "xYYWaj7wCU5zSQH0eXvSaS19wo.woff2": {
+      "path": "/media/xYYWaj7wCU5zSQH0eXvSaS19wo.woff2",
+      "type": "typeface"
+    },
+    "Y9k9QrlZAqio88Klkmbd8VoMQc.woff2": {
+      "path": "/media/Y9k9QrlZAqio88Klkmbd8VoMQc.woff2",
+      "type": "typeface"
+    },
+    "yDtI2UI8XcEg1W2je9XPN3Noo.woff2": {
+      "path": "/media/yDtI2UI8XcEg1W2je9XPN3Noo.woff2",
+      "type": "typeface"
+    },
+    "YDV6h1eDcz1MMbv4HLhPQfaTQ.svg": {
+      "path": "/media/YDV6h1eDcz1MMbv4HLhPQfaTQ.svg",
+      "type": "brand mark or icon"
+    },
+    "YGGqBSL6oBKkJ7WClMery5E2o7o.svg": {
+      "path": "/media/YGGqBSL6oBKkJ7WClMery5E2o7o.svg",
+      "type": "brand mark or icon"
+    },
+    "YXZSzAlQInZX5FYVIUpbFMmo9o.svg": {
+      "path": "/media/YXZSzAlQInZX5FYVIUpbFMmo9o.svg",
+      "type": "brand mark or icon"
+    },
+    "zSsEuoJdh8mcFVk976C05ZfQr8.woff2": {
+      "path": "/media/zSsEuoJdh8mcFVk976C05ZfQr8.woff2",
+      "type": "typeface"
+    }
+  },
+  "originalReplacements": {
+    "DEy81mwQhYbzTDjojPz5Q9GKC0.png": "4066865",
+    "NEI6yBUV1gQSyNpcf1Cjs55NLA.png": "13752348",
+    "fij6uBunDgJn1KPMIZZmdtGCPg4.jpg": "28586202",
+    "znzH4r75TKJSNHcjS9P23OIN44.jpg": "34880778",
+    "VFo7G4rZEkvsJAYBS7eZsgNcz2c.jpg": "15409440",
+    "aaF6yz8ZEI01uRZZ9BRoyQ7I.jpg": "28054849",
+    "FkrrzdBWzcac2wO1v3stPAOn9s.png": "40808027",
+    "4mL6sbGmS1ovlWisx06r6Bv8Yww.jpg": "7045701",
+    "e6iiJxij3e02CubCyAZjPrNE5o.png": "8266706",
+    "3W1W66C9jck4tGia0wenFt48Auw.png": "20702842",
+    "u1Xv1Wk0cNg0FfnREHhqTOQxQM.png": "30781823",
+    "R4ZX7TgXtBwLqMyDFQyc7Z54w.png": "40807982",
+    "dYmUo9sO7yKgnsJXsRcN3wzTYPU.jpg": "3931131",
+    "viBRq4N4co2sDCryt0Jua2Khog.jpg": "8487789",
+    "U3ViX6QRYgN8lzreM7DcxtrdQFU.png": "31880869",
+    "w1GRIP0SZmjSlnvrnSbO0xedQA.jpg": "8486908",
+    "EvaebRoDrLbsoOkEEzheiu4KGyo.jpg": "38889914",
+    "oh7abFYfI7PjyKTiXiz19SQYc.jpg": "32064778",
+    "SNc1gfIv6bfcf3eyQcvlRhdbKy0.jpg": "13752348",
+    "Yq8lWWtVHy9ARU0eEbQz5Wno0WQ.jpg": "30781823",
+    "JSqbEpEnyFB4FfUamjSzQkb9FA.jpg": "31912301",
+    "rxhqlPFk4LIKbW7jFICSA19zsY.jpg": "40808027",
+    "jwYTTgMvxnchNshdoHTcQyPQOMc.jpg": "34880778",
+    "8r7Ya5qeARPop1g0zP011k3MDA.jpg": "27467317",
+    "BRTHpnyQCQ5vCh0etDpEtd5pj6s.jpg": "33976202",
+    "Z6SLInZqEqfrx7sPyzDtTGo8q0.jpg": "28054849",
+    "ZTvNgBx6c6aPbQw6gBdC4JFJ7o.jpg": "13203185",
+    "U02UdlQae8MOOjZxsC16DECjF2I.jpg": "37265274",
+    "Itb08CnouUQi8EpAPCSlH11i7g.jpg": "28586202",
+    "eIPTpPBIj9KsBVXvjRaIJElc.jpg": "8266706",
+    "EEfEzryYWrS7hooiv5rDCQISCo.jpg": "40807982",
+    "Z7jtzdPLACr0fVLZANIE3y8P8Dc.jpg": "20702842",
+    "OIFcdwKnFkkaK7NY5iUHE1KjEe0.jpg": "15409440",
+    "RxgIo6kBcnkzjUpjr2xCmOABWg.jpg": "31656175",
+    "AJsnt5TAtfN6CFMngfWJQOHmN84.jpg": "7045701",
+    "a5xBu3eiadvNe0t0PPPAdeFjsLw.jpg": "40808027",
+    "G1MQahE5vZa2qFlxptSX0jGUfg.jpg": "31912301",
+    "a7vLxe5ZvdV7f5bnAj3Hid3KFxA.jpg": "34880778",
+    "quUiRbxWvB6zDpNmLR5IoqFYjc.jpg": "15409440",
+    "64uj7eqhzqbYL4mmeH7Bg9IFZQ.png": "8082311",
+    "af670wHtJu2xQVMp0S00uwtUgHI.jpg": "30649599",
+    "rs44TuJAYUuddUoUTCFk4Yr0ig.mp4": "video",
+    "LM8oaZji1Vh25bkKCn4GGbJfo.jpg": "30781823",
+    "xYkViVSnKVO5AfH5an6htnyBIeo.jpg": "40808027",
+    "1p1Lt2alb8WZxSkbE2YQ1kpms4.png": "27467317",
+    "4PTgQg4Aa14qslHatMaeBfXM7w.jpg": "13752348",
+    "DuxxQpemHR1QpE7qP9dHGI5LBk.jpg": "5074718",
+    "ZLAAcYvff8DnW3jOYMOQQb3l3s.jpg": "31656156",
+    "fSFsgI3L4yCvMlF3V9xxwMNBSRs.jpg": "37152301",
+    "W2BC2J2IvZdHvCJYrvKMYzJUk.jpg": "36829074",
+    "qFWbyHaaOpPZFfxLbWyebGZwoeA.jpg": "30004315",
+    "UcboUSO1jBPYUt29sPajzNqXafY.jpg": "39974539",
+    "1EOOFTmKq4HN6cT4JGbrYovIqso.jpg": "38889919",
+    "fW1UCcF2r01bDyZsLWtlgFSJtA.jpg": "33976202",
+    "LrdC8y7BxyL4zHdSV4t718OBM.jpg": "31656156",
+    "iOqx5ZgXkVp0cJUH8JSAxXpGzOE.jpg": "37503936",
+    "R2IABVLZHW9E9xhnhmOgaXfPm6w.jpg": "13752348",
+    "KKuuy1JGyowUjHiyKRfeiWePYE.jpg": "37265274",
+    "JKwb2JSrLzZyBPlQlXtBk0SNbm8.jpg": "31912301",
+    "UTXOn9ZHif5oHy3PkofTZmxC12w.jpg": "28586202",
+    "0mpRwUhEsaoh4QwAWhboa08qZI.jpg": "8266706",
+    "t2CcaxeoRz0QYbGOwLqBkISkZE.jpg": "27467317",
+    "JkfYRMOyZt9s16sVCW5mDjGqA.jpg": "37503936",
+    "7sxmfegxIbvRKrGWJvTE7rT80fc.jpg": "8592581",
+    "ZG73L7lTUd9FjU9yXbW67YzaE.jpg": "30004315",
+    "9YItBayHiqUXbcbirmB7cfia1VU.jpg": "28054849",
+    "Rto9YQ5UZ5eLE7dZgqxqZv7Ak.jpg": "20702842",
+    "yAGqSy1cL2UzvYqisBWq94WmjU.jpg": "13203185",
+    "Tavn17dUnmbfXonG7jQUf3W8XkU.jpg": "40807982",
+    "uhmhSLoI3wASvIrnX0O9gnnP7ik.jpg": "8487789",
+    "P4epkV9gmrhEdMvcFJmcsFnSD2c.jpg": "4066865",
+    "AawHOnyKDYbAe1cHIxh5TwFinU.jpg": "30781823",
+    "2Yb7V5ORjtVi8I1EjTg73r4sg8s.jpg": "40808027",
+    "5AfZOroTZ9v7tKgoJQLgSqDTeSM.jpg": "38889919",
+    "UqzLCtvPt1ZHsXF78aN67uI.jpg": "8266706",
+    "xaqcZ2XzAaGlTOZhLUc9KGEStWc.jpg": "34880778",
+    "0oooxnrXysmqBzOHl08jSXI8H8.jpg": "31912301",
+    "WmeZhmy0ylKfUjOT2APheR9UQ.jpg": "37265274",
+    "ClIwMMWUcJ3DwNC6YdHSjVpGVwA.jpg": "31656175",
+    "2WJ9XLnUTKxlYkFOG49j7nN1WsU.jpg": "38889914",
+    "8hJ4fFjuTSG2PqAxWjrUtur3Q.jpg": "6416108",
+    "dhuBn9wyQZQ4eUnxrDIOC6ilIdo.jpg": "28586202",
+    "oQ9Z4ZfjJdtw1ZnmRfZOreOHHDo.jpg": "40807982"
+  },
+  "mediaNodesReplacedByRoute": {
+    "404": 16,
+    "about": 29,
+    "agent": 27,
+    "agent__daniel-wong": 17,
+    "agent__david-carter": 17,
+    "agent__emily-carter": 17,
+    "agent__jason-lee": 17,
+    "agent__michael-roberts": 17,
+    "agent__renaldo-t-garcia": 17,
+    "blogs": 27,
+    "blogs__apartment-living-the-urban-lifestyle-revolution": 25,
+    "blogs__sustainable-living-the-new-modern-luxury": 25,
+    "blogs__the-future-of-smart-homes-in-real-estate": 25,
+    "blogs__the-rise-of-coastal-properties": 25,
+    "blogs__what-makes-a-neighborhood-truly-great": 25,
+    "blogs__why-location-still-defines-property-value": 25,
+    "contact": 17,
+    "home": 50,
+    "listings": 27,
+    "listings__greenview-estate-parramatta-nsw": 28,
+    "listings__oakview-towers-ryde-nsw": 28,
+    "listings__palm-heights-bondi-beach": 28,
+    "listings__skyline-north-sydney-nsw": 28,
+    "listings__the-horizon-chatswood-nsw": 28,
+    "listings__urban-quarter-zetland-nsw": 28
+  }
+}
