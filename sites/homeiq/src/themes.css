@@ -1,0 +1,79 @@
+html[data-homeiq-palette="pine"] {
+  --homeiq-canvas: #eae7dc;
+  --homeiq-surface: #fbfaf4;
+  --homeiq-raised: #f3f0e7;
+  --homeiq-accent: #285b47;
+  --homeiq-ink: #172820;
+  --homeiq-line: #bdc8ba;
+  --homeiq-highlight: #f0c478;
+}
+
+html[data-homeiq-palette="harbor"] {
+  --homeiq-canvas: #e6edf4;
+  --homeiq-surface: #f8fbff;
+  --homeiq-raised: #eef4fa;
+  --homeiq-accent: #304e77;
+  --homeiq-ink: #19283d;
+  --homeiq-line: #bacadc;
+  --homeiq-highlight: #efc88c;
+}
+
+html[data-homeiq-palette="sienna"] {
+  --homeiq-canvas: #efe3dd;
+  --homeiq-surface: #fff9f5;
+  --homeiq-raised: #f8efea;
+  --homeiq-accent: #85433e;
+  --homeiq-ink: #352322;
+  --homeiq-line: #d7bfba;
+  --homeiq-highlight: #efb77c;
+}
+
+html[data-homeiq-palette]:not([data-homeiq-palette=""]) body {
+  --token-23f3b5b6-137d-4f08-9b02-2cc1961f3b67: var(--homeiq-canvas);
+  --token-6321ab5c-f2cb-4fe5-a5cb-100e64816d57: var(--homeiq-surface);
+  --token-e4f0d161-a4fe-4f77-b27e-b3a7c5620254: var(--homeiq-raised);
+  --token-b0e6538b-50e3-4172-ac6e-a172ae15d830: var(--homeiq-surface);
+  --token-f0f45f63-c53e-43b9-be94-88db3c8997ba: var(--homeiq-accent);
+  --token-df1f6e0d-9de2-410e-a0ae-23410cc5df9f: var(--homeiq-ink);
+  --token-b49b8c83-e274-480b-971b-bd3219f16e44: var(--homeiq-ink);
+  --token-e470dd81-4f9c-435c-bc58-8c2fe6e53df2: var(--homeiq-ink);
+  --token-f38aa899-4bb1-43ec-8b14-96fc7426da10: var(--homeiq-line);
+  --token-7f99a93a-ce92-470e-bd6f-4683d267803e: var(--homeiq-line);
+  --token-4a5810e6-ad31-4649-8993-8116822e04fa: var(--homeiq-highlight);
+}
+
+html[data-homeiq-palette]:not([data-homeiq-palette=""]) [data-framer-name="Logo"]:has(img[src$="bp1sMnNthOPCnQjaQGCvocD7Jg.svg"]) {
+  background: var(--homeiq-accent);
+  mask: url("/media/bp1sMnNthOPCnQjaQGCvocD7Jg.svg") center / contain no-repeat;
+}
+
+html[data-homeiq-palette]:not([data-homeiq-palette=""]) [data-framer-name="Logo"] img[src$="bp1sMnNthOPCnQjaQGCvocD7Jg.svg"] {
+  opacity: 0;
+}
+
+.homeiq-theme-picker {
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: max(12px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.7rem;
+  border: 1px solid var(--homeiq-accent, #655e53);
+  border-radius: 2rem;
+  background: var(--homeiq-surface, #f7f5ef);
+  color: var(--homeiq-ink, #20201e);
+  font: 600 0.8125rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.homeiq-theme-picker select {
+  min-block-size: 2.25rem;
+  padding-inline: 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  background: var(--homeiq-raised, #e3ded2);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

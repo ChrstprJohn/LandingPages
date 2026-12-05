@@ -1,0 +1,102 @@
+{
+  "/404": {
+    "slug": "404",
+    "layout": "8a0aa6007dea"
+  },
+  "/about": {
+    "slug": "about",
+    "layout": "1f275534ce1c"
+  },
+  "/agent": {
+    "slug": "agent",
+    "layout": "0eb041164764"
+  },
+  "/agent/daniel-wong": {
+    "slug": "agent__daniel-wong",
+    "layout": "abb1f93f4c08"
+  },
+  "/agent/david-carter": {
+    "slug": "agent__david-carter",
+    "layout": "abb1f93f4c08"
+  },
+  "/agent/emily-carter": {
+    "slug": "agent__emily-carter",
+    "layout": "abb1f93f4c08"
+  },
+  "/agent/jason-lee": {
+    "slug": "agent__jason-lee",
+    "layout": "abb1f93f4c08"
+  },
+  "/agent/michael-roberts": {
+    "slug": "agent__michael-roberts",
+    "layout": "abb1f93f4c08"
+  },
+  "/agent/renaldo-t-garcia": {
+    "slug": "agent__renaldo-t-garcia",
+    "layout": "abb1f93f4c08"
+  },
+  "/blogs": {
+    "slug": "blogs",
+    "layout": "5fd8bc6cbf4a"
+  },
+  "/blogs/apartment-living-the-urban-lifestyle-revolution": {
+    "slug": "blogs__apartment-living-the-urban-lifestyle-revolution",
+    "layout": "06b1d54c1d2b"
+  },
+  "/blogs/sustainable-living-the-new-modern-luxury": {
+    "slug": "blogs__sustainable-living-the-new-modern-luxury",
+    "layout": "06b1d54c1d2b"
+  },
+  "/blogs/the-future-of-smart-homes-in-real-estate": {
+    "slug": "blogs__the-future-of-smart-homes-in-real-estate",
+    "layout": "06b1d54c1d2b"
+  },
+  "/blogs/the-rise-of-coastal-properties": {
+    "slug": "blogs__the-rise-of-coastal-properties",
+    "layout": "06b1d54c1d2b"
+  },
+  "/blogs/what-makes-a-neighborhood-truly-great": {
+    "slug": "blogs__what-makes-a-neighborhood-truly-great",
+    "layout": "06b1d54c1d2b"
+  },
+  "/blogs/why-location-still-defines-property-value": {
+    "slug": "blogs__why-location-still-defines-property-value",
+    "layout": "06b1d54c1d2b"
+  },
+  "/contact": {
+    "slug": "contact",
+    "layout": "5bb3ef742c94"
+  },
+  "/": {
+    "slug": "home",
+    "layout": "10fad89ba0c2"
+  },
+  "/listings": {
+    "slug": "listings",
+    "layout": "2447cfce3b1b"
+  },
+  "/listings/greenview-estate-parramatta-nsw": {
+    "slug": "listings__greenview-estate-parramatta-nsw",
+    "layout": "5bec76653e0a"
+  },
+  "/listings/oakview-towers-ryde-nsw": {
+    "slug": "listings__oakview-towers-ryde-nsw",
+    "layout": "5bec76653e0a"
+  },
+  "/listings/palm-heights-bondi-beach": {
+    "slug": "listings__palm-heights-bondi-beach",
+    "layout": "5bec76653e0a"
+  },
+  "/listings/skyline-north-sydney-nsw": {
+    "slug": "listings__skyline-north-sydney-nsw",
+    "layout": "5bec76653e0a"
+  },
+  "/listings/the-horizon-chatswood-nsw": {
+    "slug": "listings__the-horizon-chatswood-nsw",
+    "layout": "5bec76653e0a"
+  },
+  "/listings/urban-quarter-zetland-nsw": {
+    "slug": "listings__urban-quarter-zetland-nsw",
+    "layout": "5bec76653e0a"
+  }
+}
