@@ -45,6 +45,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 img { user-select: none; }
 .donut-photo { display: contents; }
+.donut-photo > source { display: none; }
 p { margin: 0; }
 .page { overflow-x: clip; }
 .content-width { width: min(calc(100% - 5rem), 69rem); margin-inline: auto; }
@@ -205,6 +206,7 @@ p { margin: 0; }
 .flavour-eyebrow small, .review-top small { font: 700 1rem/1 Outfit, sans-serif; letter-spacing: .12em; }
 .flavour-word { position: absolute; top: 15.3125rem; inset-inline: 0; text-align: center; font-size: 18.75rem; line-height: .9; letter-spacing: -.01em; color: var(--title); }
 .flavour-art { position: absolute; z-index: 1; width: 35rem; aspect-ratio: 1; top: 10.3125rem; left: 50%; translate: -50% 0; pointer-events: none; }
+.flavour-float { width: 100%; height: 100%; }
 .flavour-tag { position: absolute; z-index: 2; left: 4.5rem; top: 36.8125rem; }
 .flavour-tag span { display: block; border: 2px solid var(--brown); border-radius: 100px; rotate: -8deg; padding: .875rem 1.5rem; background: var(--tag); color: var(--brown); font: 400 1.625rem/1 var(--display); }
 .flavour-add { position: absolute; z-index: 2; top: 36rem; right: 4.5rem; }
@@ -256,8 +258,10 @@ p { margin: 0; }
 
 .promise { --field: var(--pink); padding: 8.125rem 0 8.75rem; }
 .promise-layout { display: grid; grid-template-columns: 27.5rem 1fr; gap: 4rem; min-height: 43.625rem; }
+.promise-intro { container-type: inline-size; }
 .promise .eyebrow, .reviews .eyebrow { rotate: -4deg; background: var(--cream); }
-.promise .display { font-size: 6.625rem; line-height: .86; margin: 1.5rem 0 1rem; }
+.promise .display { font-size: 6.625rem; line-height: .86em; margin: 1.5rem 0 1rem; }
+.promise .display-word:nth-of-type(2) { font-size: min(1em, 21cqi); white-space: nowrap; }
 .promise-intro > p, .reviews-intro > p { max-width: 22rem; font-size: 1.25rem; line-height: 1.45; }
 .promise-intro > p { font-weight: 700; margin-top: 1.35rem; }
 .promise-art { position: relative; width: 100%; height: 16.25rem; margin-top: 1rem; }
@@ -287,9 +291,10 @@ p { margin: 0; }
 .rating { gap: .875rem; margin-top: 2rem; font-size: .875rem; font-weight: 700; line-height: 1.4; }
 .rating strong { font: 400 2.5rem/1 var(--display); }
 .rating-avatars { display: flex; margin-right: .4rem; padding-left: 1.1rem; }
-.rating-avatars > * { width: 3.125rem; height: 3.125rem; margin-left: -1.1rem; border: 2px solid var(--brown); border-radius: 50%; background: var(--pink); box-shadow: 0 .1875rem var(--brown); }
-.rating-avatars > :nth-child(even) img { background: var(--cream); }
-.rating-avatars > b { display: grid; place-items: center; background: var(--brown); color: var(--cream); font: 400 .875rem/1 var(--display); }
+.rating-avatars > * { display: grid; place-items: center; flex: none; width: 3.125rem; height: 3.125rem; margin-left: -1.1rem; border: 2px solid var(--brown); border-radius: 50%; background: var(--pink); box-shadow: 0 .1875rem var(--brown); }
+.rating-avatars > :nth-child(even) { background: var(--cream); }
+.rating-avatars img { width: 78%; height: 78%; object-fit: contain; }
+.rating-avatars > b { background: var(--brown); color: var(--cream); font: 400 .875rem/1 var(--display); }
 .review-top > span { font-size: 1.375rem; line-height: 1; }
 .review-top small { font: 400 1.125rem/1 var(--display); letter-spacing: normal; opacity: .65; }
 .review-list { display: flex; flex-direction: column; gap: 3rem; }

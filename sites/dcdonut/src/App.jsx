@@ -143,7 +143,7 @@ function Flavour({ flavour, index, onAdd, recentlyAdded }) {
         <div className="flavour-stage">
           <div className="flavour-eyebrow flex items-center justify-between"><span>pick your dunk</span><small>0{index + 1} / 03</small></div>
           <div id={`flavour-${id}`}><Display className="flavour-word">{word}</Display></div>
-          <div className="flavour-art"><Donut className="flavour-image" kind={id} alt={alt} defer /></div>
+          <div className="flavour-art"><div className="flavour-float"><Donut className="flavour-image" kind={id} alt={alt} defer /></div></div>
           <div className="flavour-tag"><span>{name}</span></div>
           <div className="flavour-add">
             <button type="button" aria-label={`Add ${name} to your box`} onClick={() => onAdd(id)}>
@@ -221,7 +221,7 @@ function Reviews() {
           <Display className="stacked">DUNKERS SAY</Display>
           <p>12,400 boxes later, here’s what our dunkers keep telling us. Keep scrolling for the love.</p>
           <div className="rating flex items-center">
-            <div className="rating-avatars" aria-hidden="true">{['cocoa', 'berry', 'hazel', 'hero'].map(kind => <Donut key={kind} kind={kind} />)}<b>+12k</b></div>
+            <div className="rating-avatars" aria-hidden="true">{['cocoa', 'berry', 'hazel', 'hero'].map(kind => <Donut key={kind} kind={kind} sizes="(min-width: 1600px) 3vw, 42px" />)}<b>+12k</b></div>
             <strong>4.9</strong><div><span aria-label="5 stars">★★★★★</span><p>12,400 happy dunkers</p></div>
           </div>
         </div>

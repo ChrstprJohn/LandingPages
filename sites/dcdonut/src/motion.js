@@ -35,8 +35,8 @@ export function mountLandingMotion(page, isHome) {
       return animation.paused(!visibility.isActive)
     }
 
-    select('.hero-art, .flavour-art, .product-donut-float').forEach((element, i) => {
-      runWhileVisible(element, element, { y: i ? -13 : -10, rotation: i % 2 ? 1.5 : -1.2, duration: 2.3 + i * 0.24, yoyo: true, ease: 'sine.inOut' })
+    select('.hero-art, .product-donut-float').forEach(element => {
+      runWhileVisible(element, element, { y: -10, rotation: -1.2, duration: 2.3, yoyo: true, ease: 'sine.inOut' })
     })
     select('.route-orbit').forEach((element, i) => {
       runWhileVisible(element.closest('.route-hero'), element, { y: -14, rotation: i === 0 ? '+=7' : '-=7', duration: i === 0 ? 2.8 : 2.4, yoyo: true, ease: 'sine.inOut' }).totalTime(i * .65)
@@ -72,11 +72,16 @@ export function mountLandingMotion(page, isHome) {
       runWhileVisible(select('.review-list')[0], select('.review-art'), { rotation: '+=360', duration: 27, ease: 'none' })
     }
 
-    select('.flavour').forEach(section => {
+    select('.flavour').forEach((section, index) => {
       const anchor = section.previousElementSibling
-      section.querySelectorAll('.flavour-sparkle').forEach((star, index) => {
-        runWhileVisible(anchor, star, { rotation: 45, scale: .7, transformOrigin: '50% 50%', duration: 1.5, yoyo: true, ease: 'sine.inOut' }, () => `top+=${section.offsetHeight} top`)
-          .totalTime(index * .48)
+      // The artwork stays pinned until the next panel covers it.
+      const covered = () => `top+=${section.offsetHeight} top`
+      runWhileVisible(anchor, section.querySelector('.flavour-float'), {
+        y: -13, rotation: index % 2 ? -1.2 : 1.5, duration: 2.54 + index * .24, yoyo: true, ease: 'sine.inOut',
+      }, covered)
+      section.querySelectorAll('.flavour-sparkle').forEach((star, starIndex) => {
+        runWhileVisible(anchor, star, { rotation: 45, scale: .7, transformOrigin: '50% 50%', duration: 1.5, yoyo: true, ease: 'sine.inOut' }, covered)
+          .totalTime(starIndex * .48)
       })
       // The panel pins, so each trigger uses its normal-flow anchor and an untransformed layer offset.
       function reveal(selector, viewportEdge, fraction, vars, children, reverseRange = 0) {
