@@ -5,7 +5,7 @@ import { ArrowLink, Display, Donut, Edge, RouteHero, Seal, Sparkle } from './ui.
 import { CartExtras, CartItems } from './CartItems.jsx'
 import { useLandingMotion } from './motion-loader.js'
 import { heroSizes } from './photos.js'
-import { loadTheme, saveTheme, themes } from './themes.js'
+import { defaultTheme, loadTheme, saveTheme, themes } from './themes.js'
 import './routes.css'
 
 const ticker = ['belgian dark cocoa', 'baked at 5am', 'dunked twice', 'no shortcuts', 'boxes of 6 & 12', 'delivered warm']
@@ -88,8 +88,19 @@ function Navigation({ count, onBox, path = '/' }) {
 }
 
 function Hero({ count, onBox, prerendered }) {
-  const [theme, setTheme] = useState(() => prerendered ? themes[0] : loadTheme())
+  const [theme, setTheme] = useState(() => prerendered ? defaultTheme : loadTheme())
+  const art = useRef(null)
   useEffect(() => { if (prerendered) setTheme(loadTheme()) }, [prerendered])
+  useEffect(() => {
+    const layer = art.current
+    const image = layer.querySelector('img')
+    if (image.complete || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    layer.dataset.waitingForImage = ''
+    const reveal = () => { delete layer.dataset.waitingForImage }
+    image.decode().then(reveal, reveal)
+    return reveal
+  }, [])
 
   function nextTheme() {
     const next = themes[(themes.indexOf(theme) + 1) % themes.length]
@@ -112,7 +123,7 @@ function Hero({ count, onBox, prerendered }) {
             {[0, 1, 2].map(group => <div className="ticker-group" key={group}>{ticker.map(label => <span key={label}>{label}<b>✦</b></span>)}</div>)}
           </div>
         </div>
-        <div className="hero-art"><Donut className="hero-donut" kind="hero" alt="Vanilla cookie crunch donut with dark chocolate drizzle" sizes={heroSizes} eager /></div>
+        <div className="hero-art" ref={art}><Donut className="hero-donut" kind="hero" alt="Vanilla cookie crunch donut with dark chocolate drizzle" sizes={heroSizes} eager /></div>
         <p className="hero-copy">Rich chocolate donuts,<br />baked fresh every morning.</p>
         <div className="hero-action"><ArrowLink href="/shop">shop the drop</ArrowLink></div>
         <div className="sprinkles" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
@@ -392,23 +403,23 @@ export default function App({ initialPath } = {}) {
 
   return (
     <div ref={page} className={isHome ? 'page' : 'page route-page'}>
-      {isHome ? <>
-        <Hero count={count} onBox={openBox} prerendered={Boolean(initialPath)} />
-        <main>
-          {flavours.map((flavour, index) => <Flavour key={flavour.id} flavour={flavour} index={index} onAdd={addFlavour} recentlyAdded={recentlyAdded} />)}
-          <BoxPlans /><PromiseSection /><Reviews /><FAQ />
-        </main>
-        <PageMotion page={page} isHome />
-      </> : <>
+      {isHome ? <Hero count={count} onBox={openBox} prerendered={Boolean(initialPath)} /> : (
         <header className="route-header"><div className="hero-stage"><Navigation count={count} onBox={openBox} path={path} /></div></header>
-        <main className="route-main">
-          <Suspense fallback={null}>
+      )}
+      <Suspense fallback={null}>
+        {isHome ? (
+          <main>
+            {flavours.map((flavour, index) => <Flavour key={flavour.id} flavour={flavour} index={index} onAdd={addFlavour} recentlyAdded={recentlyAdded} />)}
+            <BoxPlans /><PromiseSection /><Reviews /><FAQ />
+          </main>
+        ) : (
+          <main className="route-main">
             {product ? <ProductPage item={product} {...store} /> : pages[path] || <RouteHero title="PAGE NOT FOUND" text="This page is out of the box."><ArrowLink href="/">back to dcdonut</ArrowLink></RouteHero>}
-            <PageMotion page={page} isHome={false} />
-          </Suspense>
-        </main>
-      </>}
-      <Footer />
+          </main>
+        )}
+        <Footer />
+        <PageMotion page={page} isHome={isHome} />
+      </Suspense>
       <BoxDrawer dialog={dialog} {...cart} />
       <span className="sr-only" role="status">{recentlyAdded ? `${catalog.find(item => item.id === recentlyAdded).name} added to your box.` : ''}</span>
     </div>

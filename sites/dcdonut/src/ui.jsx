@@ -63,13 +63,14 @@ export function Sparkle({ className = '' }) {
 }
 
 export function Display({ as: Tag = 'h2', children, className = '' }) {
+  let letterIndex = 0
   return (
     <Tag className={`display ${className}`} aria-label={children}>
       {children.split(' ').map((word, index) => (
         <Fragment key={index}>
           {index > 0 ? ' ' : null}
           <span className="display-word" aria-hidden="true">
-            {[...word].map((letter, i) => <span className="display-letter" key={i}>{letter}</span>)}
+            {[...word].map((letter, i) => <span className="display-letter" key={i} style={Tag === 'h1' ? { '--letter-index': letterIndex++ } : undefined}>{letter}</span>)}
           </span>
         </Fragment>
       ))}

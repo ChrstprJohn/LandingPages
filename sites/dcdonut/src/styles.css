@@ -6,19 +6,25 @@
 @font-face { font-family: Outfit; src: url('/media/outfit-700.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
 
 :root {
-  --brown: #3b1e12;
-  --pink: #f9b9cf;
-  --cream: #fff3e3;
-  --orange: #f2a541;
-  --hot: #ff5c9a;
+  --brown: #321e16;
+  --pink: #edd1aa;
+  --cream: #fff5e7;
+  --orange: #e8a553;
+  --hot: #9c3e14;
   --on-accent: var(--brown);
   --accent-text: var(--brown);
   --accent-on-dark: var(--hot);
+  --entrance-ease: cubic-bezier(.32, 0, .32, 1.1);
   --display: Bagel, 'Arial Black', sans-serif;
   font-family: Outfit, Arial, sans-serif;
   color: var(--brown);
   background: var(--cream);
   font-weight: 500;
+  scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  :root { overflow-y: scroll; }
 }
 
 :root[data-theme]:not([data-theme='current-pink']) {
@@ -120,6 +126,42 @@ p { margin: 0; }
 .hero-heading { position: absolute; z-index: 1; top: 8.5rem; inset-inline: 1.5rem; text-align: center; font-size: 9.875rem; line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
 .hero-art { position: absolute; z-index: 2; width: 38.75rem; aspect-ratio: 1; top: 11.5625rem; inset-inline: 0; margin-inline: auto; pointer-events: none; }
 .hero-donut, .flavour-image, .drag-donut img { width: 100%; height: 100%; object-fit: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.hero-heading, .route-hero .route-title) .display-letter {
+    animation: hero-layer-in .68s var(--entrance-ease) calc(var(--heading-delay, .06s) + var(--letter-index) * .035s) backwards;
+    --enter-y: 120px;
+    --enter-angle: -8deg;
+  }
+  .hero-heading .display-letter { --heading-delay: .12s; --enter-angle: 8deg; }
+
+  .hero .nav { animation: hero-layer-in .55s var(--entrance-ease) backwards; --enter-y: -40px; }
+  .hero-donut { animation: hero-donut-in .95s var(--entrance-ease) .2s backwards; }
+  .hero-art[data-waiting-for-image] .hero-donut { opacity: 0; animation: none; }
+  .hero-ticker {
+    animation: hero-layer-in .72s var(--entrance-ease) .25s backwards;
+    --enter-x: -200px;
+    --enter-angle: 4deg;
+  }
+  .hero-copy, .hero-action, .hero-badge {
+    animation: hero-layer-in .62s var(--entrance-ease) .52s backwards;
+    --enter-y: 35px;
+  }
+  .hero-badge { --enter-scale: .65; animation-delay: .63s; }
+  .sprinkles { animation: hero-layer-in .55s var(--entrance-ease) .55s backwards; }
+  .hero :is(.nav, .hero-action):focus-within { animation: none; }
+}
+
+@keyframes hero-layer-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--enter-x, 0px), var(--enter-y, 0px)) rotate(var(--enter-angle, 0deg)) scale(var(--enter-scale, 1));
+  }
+}
+
+@keyframes hero-donut-in {
+  from { opacity: 0; transform: translateY(420px) rotate(-35deg) scale(.7); }
+}
 .hero-copy { position: absolute; z-index: 3; top: 28.25rem; left: 3rem; font-size: 1.25rem; line-height: 1.45; }
 .hero-action { position: absolute; z-index: 3; top: 27.875rem; right: 3rem; }
 .arrow-link, .small-link { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; background: var(--brown); color: var(--cream); font-family: var(--display); transition: background .23s, color .23s, transform .23s, box-shadow .23s; }

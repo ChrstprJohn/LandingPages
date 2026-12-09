@@ -16,12 +16,14 @@ export const themes = [
   ['strawberry-shortcake', 'Strawberry Shortcake', '#3B1E12', '#F9DFDE', '#FFF7EE', '#EDC28E', '#A23A53'],
 ]
 
+export const defaultTheme = themes.find(([id]) => id === 'espresso-caramel')
+
 export function loadTheme() {
   try {
     const id = localStorage.getItem(storageKey)
-    return themes.find(theme => theme[0] === id) ?? themes[0]
+    return themes.find(theme => theme[0] === id) ?? defaultTheme
   } catch {
-    return themes[0]
+    return defaultTheme
   }
 }
 
